@@ -39,7 +39,7 @@ const EXPORTED = [
   '$pendingApproval',
   'sendPrompt',
   'deliverPrompt',
-  'watchSessionTurns',
+  'awaitBotChatIdle',
   'refreshDashboard',
   'isCliExecTimeout',
   'runRoutine',
@@ -72,10 +72,15 @@ export function loadPlugin({ requestResults = {}, restResults = {}, revealPath =
 
   const host = {
     state: {},
+    // Same result forms as `rest` below: a value, an Error, or a function of the call count.
     request: (method, params) => {
       requests.push({ method, params })
 
-      const result = requestResults[method]
+      let result = requestResults[method]
+
+      if (typeof result === 'function') {
+        result = result(requests.filter(call => call.method === method).length, params)
+      }
 
       return result instanceof Error ? Promise.reject(result) : Promise.resolve(result ?? {})
     },
