@@ -4,10 +4,10 @@
 <div align="center">
 <table>
 <tr>
-<td align="center"><font size="6"><strong>1,315</strong></font><br>Views</td>
-<td align="center"><font size="6"><strong>390</strong></font><br>Unique viewers</td>
-<td align="center"><font size="6"><strong>3,152</strong></font><br>Clones</td>
-<td align="center"><font size="6"><strong>1,734</strong></font><br>Unique cloners</td>
+<td align="center"><font size="6"><strong>1,316</strong></font><br>Views</td>
+<td align="center"><font size="6"><strong>391</strong></font><br>Unique viewers</td>
+<td align="center"><font size="6"><strong>3,179</strong></font><br>Clones</td>
+<td align="center"><font size="6"><strong>1,754</strong></font><br>Unique cloners</td>
 </tr>
 </table>
 <sub>All-time totals. Unique counts are sums of daily uniques, not deduplicated across days.</sub><br><br>
