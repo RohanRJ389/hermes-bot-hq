@@ -1,14 +1,14 @@
 # Bot HQ: dashboards for your Hermes Agent bots
 
-**Beyond the chat.** Your bot already did the work. Stop reading paragraphs about it. Bot HQ is a [Hermes Agent](https://github.com/NousResearch/hermes-agent) desktop plugin that gives every bot its own dashboard, with live numbers, trends, alerts and buttons, and puts all your bots on one page.
+**Beyond the chat.** Your bot already did the work. Stop reading paragraphs about it. Bot HQ is a [Hermes Agent](https://github.com/NousResearch/hermes-agent) desktop plugin that gives every bot its own dashboard, with current numbers, trends, alerts and buttons, and puts all your bots on one page.
 
 ```bash
 hermes plugins install hermes-bot-hq
 ```
 
-![Hermes Agent chat next to a Bot HQ bot dashboard: the same uptime report as paragraphs of text, and as metrics, alerts, trend lines and one-click buttons](docs/hermes-agent-chat-vs-bot-dashboard.png)
+![Hermes Agent chat next to a Bot HQ bot dashboard: a long text reply and a typed request, next to the same report as metrics, alerts and trends where two button clicks do the same job](docs/hermes-agent-chat-vs-bot-dashboard.png)
 
-Same bot, same facts, same next steps. On the left you read, then type. On the right you see that checkout is slow and click **Investigate**.
+Same bot, same facts, same next steps. In chat you read the whole reply, then type what to do. On the dashboard you see what is wrong and click: **1** Investigate, **2** Acknowledge.
 
 It is in the Hermes plugin catalog, free and MIT licensed. [Set it up](#set-up), or look at some [example bots](#example-hermes-bot-dashboards) first.
 
@@ -20,7 +20,7 @@ Every Hermes profile shows up by itself. See who is working, whose routine faile
 
 ## Example Hermes bot dashboards
 
-The bots here are examples with made-up data, drawn by the plugin's own code. Copy any of them from [`examples/`](examples/) as a starting point, or let your bot design its own.
+The bots here are examples with made-up data, drawn by the plugin's own code. Copy any of them from [`examples/`](examples/) as a starting point, or let your bot design its own. Each bot needs its own access to the thing it works on, such as your mail, CRM or statements.
 
 ### Inbox triage bot
 
