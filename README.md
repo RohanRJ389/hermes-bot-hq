@@ -6,9 +6,9 @@
 hermes plugins install hermes-bot-hq
 ```
 
-![Hermes Agent chat next to a Bot HQ bot dashboard: a long text reply and a typed request, next to the same report as metrics, alerts and trends where two button clicks do the same job](docs/hermes-agent-chat-vs-bot-dashboard.png)
+![Hermes Agent chat next to a Bot HQ bot dashboard: a long text reply and a typed request, next to the same report as metrics, alerts and trends where one click on Investigate does the same job](docs/hermes-agent-chat-vs-bot-dashboard.png)
 
-Same bot, same facts, same next steps. In chat you read the whole reply, then type what to do. On the dashboard you see what is wrong and click: **1** Investigate, **2** Acknowledge.
+Same bot, same facts, same next steps. In chat you read the whole reply, then type what to do. On the dashboard you see that checkout is slow and click **Investigate**.
 
 It is in the Hermes plugin catalog, free and MIT licensed. [Set it up](#set-up), or look at some [example bots](#example-hermes-bot-dashboards) first.
 
