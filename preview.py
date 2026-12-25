@@ -201,8 +201,8 @@ def _card(widget: Dict[str, Any], payload: Optional[Dict[str, Any]], now: dateti
 
 
 def _height(widget: Dict[str, Any], body: List[str]) -> int:
-    """Rough card height in lines. The page lays KPIs out four to a line."""
-    return -(-len(body) // 4) if widget["type"] == "kpi" else len(body)
+    """Rough card height in lines. The page lays KPIs out three to a line."""
+    return -(-len(body) // 3) if widget["type"] == "kpi" else len(body)
 
 
 def _item(kind: str, item: Dict[str, Any], widget: Dict[str, Any], now: datetime) -> str:
