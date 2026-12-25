@@ -1,28 +1,59 @@
-# Bot HQ
+# Bot HQ: dashboards for your Hermes Agent bots
 
-### **Beyond the chat.**
+**Beyond the chat.** Your bot already did the work. Stop reading paragraphs about it. Bot HQ is a [Hermes Agent](https://github.com/NousResearch/hermes-agent) desktop plugin that gives every bot its own dashboard, with live numbers, trends, alerts and buttons, and puts all your bots on one page.
 
-It’s 2026. AI can monitor systems, run routines, analyze data, manage tasks, and make decisions — yet our primary interface for all of it is still a box of text.
+```bash
+hermes plugins install hermes-bot-hq
+```
+
+![Hermes Agent chat next to a Bot HQ bot dashboard: the same uptime report as paragraphs of text, and as metrics, alerts, trend lines and one-click buttons](docs/hermes-agent-chat-vs-bot-dashboard.png)
+
+Same bot, same facts, same next steps. On the left you read, then type. On the right you see that checkout is slow and click **Investigate**.
+
+It is in the Hermes plugin catalog, free and MIT licensed. [Set it up](#set-up), or look at some [example bots](#example-hermes-bot-dashboards) first.
+
+## All your Hermes bots on one page
+
+![Bot HQ fleet page showing nine Hermes bots with their status, last dashboard update and next routine](docs/hermes-bots-fleet-dashboard.png)
+
+Every Hermes profile shows up by itself. See who is working, whose routine failed, whose numbers are stale and what runs next. Click a bot to open its dashboard, called its **Home**.
+
+## Example Hermes bot dashboards
+
+The bots here are examples with made-up data, drawn by the plugin's own code. Copy any of them from [`examples/`](examples/) as a starting point, or let your bot design its own.
+
+### Inbox triage bot
+
+It sorts new mail and drafts the replies. You press **Send draft**.
+
+![Hermes bot dashboard for inbox triage: emails that need a reply, with Send draft, Rewrite shorter and Done buttons on each row](docs/hermes-bot-dashboard-inbox-triage.png)
+
+### Sales pipeline bot
+
+It reads the CRM every morning and finds the deals going quiet. You press **Draft follow-up**.
+
+![Hermes bot dashboard for a sales pipeline: revenue metrics, quiet deals with follow-up buttons, a table of closing deals and calls for today](docs/hermes-bot-dashboard-sales-pipeline.png)
+
+### More bots to copy
+
+| Personal finance bot | SEO and content bot |
+| --- | --- |
+| [![Hermes bot dashboard for personal finance: monthly spending, budget table, trends and unusual charges](docs/hermes-bot-dashboard-money-desk.png)](docs/hermes-bot-dashboard-money-desk.png) | [![Hermes bot dashboard for SEO: search clicks, ranking moves, article ideas and slipping pages](docs/hermes-bot-dashboard-seo-scout.png)](docs/hermes-bot-dashboard-seo-scout.png) |
+| Spots the double charge and the plan you stopped using. | Tracks rankings and picks the next article to write. |
+
+The bot in the first image is [Uptime Watch](docs/hermes-bot-dashboard-uptime-watch.png), which watches a shop and its services.
+
+## Why a dashboard instead of chat?
 
 **Why read a paragraph when you could see the answer? Why write one when you could just click?**
 
-A Hermes bot is purpose-built: a small, known job, and a small, known set of next steps. Chat is for when the next sentence is unpredictable. A Home is for when the work is already on the page and the user should click Review or Escalate instead of typing it again.
+A Hermes bot has a small, known job and a small, known set of next steps. Chat is for when you don't know what you will say next. A dashboard is for when the work is already on the page and the next step is Send, Investigate or Skip.
 
-Bot HQ gives your Hermes bots a visual, interactive interface instead of forcing everything through chat.
+Chat stays one click away, and a Home can include a one-line box for anything the buttons don't cover.
 
-Each bot gets its own **Home** — a dynamic dashboard built around what that bot actually does. See status, metrics, alerts, tasks, routines, and buttons at a glance. **Interact with your bot directly through the interface — trigger declared moves, run routines, change things, and use chat when conversation is actually useful.**
+**Your bots. Their Homes. One HQ.** The bot owns the data; Bot HQ turns it into an interface.
 
-And when you have multiple bots, Bot HQ brings them together in one place.
-
-**Your bots. Their Homes. One HQ.**
-
-The bot owns the data. Bot HQ turns it into an interface.
-
-![Bot HQ for Hermes bots — beyond the chat](docs/bot-hq-infographic.png)
-
----
-
-*Part of [AgentRealm](https://agentrealm.dev/) — tools for always-on agents like Hermes, OpenClaw, and similar.*
+*Part of [AgentRealm](https://agentrealm.dev/): tools for always-on agents like Hermes, OpenClaw, and similar.*
 
 ## Set up
 
@@ -101,11 +132,12 @@ Then fully quit and reopen Hermes so that bot's backend restarts.
 
 - A fleet page: every Hermes profile, no signup or register step.
 - Per bot: status, next routine, and a dashboard the bot publishes as `home/schema.json` + `home/data.json` in its profile.
+- Eight widgets for the bot to build with: `kpi`, `table`, `list`, `alerts`, `timeseries`, `markdown`, `sources` and `buttons`.
 - Buttons the bot declares (`run_routine`, `open_chat`, `open_path`, `open_url`, `send_prompt`, `run_action`) on the toolbar, as a `buttons` card, or on list/alert lines — plus an optional one-line composer.
 - `run_action` buttons run a script the bot wrote in `home/actions/` with no chat turn, once you have approved that file. Clicks are logged to `home/actions.jsonl` for the bot to read on its next run.
 - The widget list is fixed on purpose, so a dashboard cannot rearrange itself overnight and no bot-authored HTML or JavaScript ever runs. Existing Homes keep their `actions` strip after upgrade.
 
-The data contract is [`docs/home-contract.md`](docs/home-contract.md). A complete file pair lives in `examples/`.
+The data contract is [`docs/home-contract.md`](docs/home-contract.md). Complete Homes to copy live in [`examples/`](examples/).
 
 ## Contribute
 

@@ -1,0 +1,54 @@
+{
+  "updated_at": "2026-12-14T09:08:00Z",
+  "stale_after_minutes": 60,
+  "note": "next check in 6 minutes",
+  "widgets": {
+    "health": {
+      "items": [
+        { "label": "Uptime, 30 days", "value": "99.94%", "delta": "-0.03", "tone": "good" },
+        { "label": "Checkout p95", "value": "1.84 s", "delta": "+1.2 s", "tone": "bad" },
+        { "label": "Error rate", "value": "0.8%", "delta": "+0.5", "tone": "warn" },
+        { "label": "Services healthy", "value": "5 of 6", "tone": "neutral" },
+        { "label": "Requests/min", "value": "2,640", "tone": "neutral" },
+        { "label": "api-2 disk", "value": "91%", "delta": "+20 today", "tone": "warn" }
+      ]
+    },
+    "issues": {
+      "items": [
+        { "id": "checkout-latency", "level": "error", "message": "Checkout is slow: p95 1.84 s", "detail": "Started 08:41, four minutes after deploy 3f9c2a1", "buttons": ["investigate", "rollback", "ack"] },
+        { "id": "api-2-disk", "level": "warn", "message": "Disk 91% full on api-2", "detail": "Full in about 10 hours at this rate", "buttons": ["investigate", "ack"] },
+        { "id": "cert-shop", "level": "warn", "message": "TLS certificate for shop.example.com expires in 6 days", "detail": "Auto-renew failed twice", "buttons": ["investigate", "ack"] }
+      ]
+    },
+    "trends": {
+      "series": [
+        { "label": "Checkout p95", "points": [[0, 0.61], [1, 0.58], [2, 0.6], [3, 0.55], [4, 0.57], [5, 0.54], [6, 0.56], [7, 0.6], [8, 0.59], [9, 0.63], [10, 0.61], [11, 0.66], [12, 0.64], [13, 0.62], [14, 0.65], [15, 0.63], [16, 0.68], [17, 0.66], [18, 0.64], [19, 0.67], [20, 0.71], [21, 1.32], [22, 1.71], [23, 1.84]] },
+        { "label": "Error rate %", "points": [[0, 0.3], [1, 0.28], [2, 0.31], [3, 0.27], [4, 0.3], [5, 0.26], [6, 0.29], [7, 0.33], [8, 0.3], [9, 0.28], [10, 0.32], [11, 0.41], [12, 0.33], [13, 0.3], [14, 0.31], [15, 0.29], [16, 0.32], [17, 0.3], [18, 0.34], [19, 0.31], [20, 0.36], [21, 0.58], [22, 0.74], [23, 0.8]] },
+        { "label": "Requests/min", "points": [[0, 2110], [1, 1840], [2, 1420], [3, 980], [4, 760], [5, 640], [6, 610], [7, 720], [8, 1050], [9, 1480], [10, 1960], [11, 2380], [12, 2610], [13, 2540], [14, 2470], [15, 2520], [16, 2690], [17, 2880], [18, 3010], [19, 2930], [20, 2760], [21, 2650], [22, 2590], [23, 2640]] },
+        { "label": "Login p95 ms", "points": [[0, 112], [1, 110], [2, 108], [3, 104], [4, 101], [5, 99], [6, 98], [7, 101], [8, 106], [9, 111], [10, 115], [11, 121], [12, 124], [13, 122], [14, 119], [15, 121], [16, 125], [17, 128], [18, 130], [19, 127], [20, 124], [21, 122], [22, 119], [23, 120]] },
+        { "label": "api-2 disk %", "points": [[0, 71], [2, 72], [4, 74], [6, 75], [8, 77], [10, 78], [12, 80], [14, 82], [16, 84], [18, 86], [20, 88], [22, 90], [23, 91]] }
+      ]
+    },
+    "services": {
+      "columns": ["Service", "Status", "p95", "Uptime"],
+      "rows": [
+        ["Storefront", "Up", "210 ms", "99.99%"],
+        ["Checkout", "Slow", "1.84 s", "99.81%"],
+        ["Login", "Up", "120 ms", "99.99%"],
+        ["Search", "Up", "95 ms", "99.98%"],
+        ["Payments", "Up", "340 ms", "99.97%"],
+        ["Email queue", "Up", "1.1 s", "99.95%"]
+      ]
+    },
+    "deploys": {
+      "items": [
+        { "title": "checkout 3f9c2a1", "detail": "08:37 · new tax lookup · latency rose after this", "tone": "bad" },
+        { "title": "search 81be07d", "detail": "Yesterday 16:20 · index refresh", "tone": "good" },
+        { "title": "storefront c44d9e0", "detail": "Yesterday 11:05 · holiday banner", "tone": "good" }
+      ]
+    },
+    "summary": {
+      "text": "144 checks ran in the last day and 141 passed.\n\nSearch had one 40-second blip at 02:14 and recovered on its own.\n\nBackups finished at 03:30, 18.2 GB."
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "updated_at": "2026-12-14T06:45:00Z",
+  "stale_after_minutes": 2880,
+  "widgets": {
+    "month": {
+      "items": [
+        { "label": "Spent", "value": "$2,914", "delta": "of $3,700", "tone": "neutral" },
+        { "label": "Left to spend", "value": "$786", "delta": "17 days", "tone": "good" },
+        { "label": "Saved this year", "value": "$9,640", "delta": "+$720", "tone": "good" },
+        { "label": "Subscriptions", "value": "$184", "delta": "+$4", "tone": "warn" },
+        { "label": "Bills still due", "value": "$391", "delta": "3 bills", "tone": "neutral" },
+        { "label": "Eating out", "value": "$268", "delta": "of $250", "tone": "warn" }
+      ]
+    },
+    "budget": {
+      "columns": ["Category", "Spent", "Budget", "Left"],
+      "rows": [
+        ["Rent and utilities", "$1,610", "$1,750", "$140"],
+        ["Groceries", "$412", "$700", "$288"],
+        ["Eating out", "$268", "$250", "-$18"],
+        ["Transport", "$96", "$220", "$124"],
+        ["Gifts", "$344", "$600", "$256"],
+        ["Subscriptions", "$184", "$180", "-$4"]
+      ]
+    },
+    "trend": {
+      "series": [
+        { "label": "Spending $", "points": [[1, 3980], [2, 3720], [3, 4110], [4, 3890], [5, 3760], [6, 4240], [7, 4390], [8, 4020], [9, 3810], [10, 3700], [11, 3640], [12, 2914]] },
+        { "label": "Savings $", "points": [[1, 610], [2, 1130], [3, 1690], [4, 2480], [5, 3390], [6, 4010], [7, 4620], [8, 5530], [9, 6610], [10, 7760], [11, 8920], [12, 9640]] },
+        { "label": "Eating out $", "points": [[1, 330], [2, 290], [3, 345], [4, 310], [5, 295], [6, 360], [7, 410], [8, 350], [9, 280], [10, 265], [11, 240], [12, 268]] },
+        { "label": "Groceries $", "points": [[1, 690], [2, 655], [3, 702], [4, 668], [5, 640], [6, 671], [7, 612], [8, 634], [9, 659], [10, 645], [11, 630], [12, 412]] },
+        { "label": "Subscriptions $", "points": [[1, 171], [2, 171], [3, 178], [4, 178], [5, 196], [6, 196], [7, 188], [8, 188], [9, 180], [10, 180], [11, 180], [12, 184]] }
+      ]
+    },
+    "flags": {
+      "items": [
+        { "id": "f-gym", "level": "error", "message": "Gym charged twice: $45 on 3 and 4 December", "detail": "Same amount, same card, one day apart", "buttons": ["letter", "done"] },
+        { "id": "f-stream", "level": "warn", "message": "Streaming plan went from $15 to $19", "detail": "Last watched 7 weeks ago, renews 21 December", "buttons": ["letter", "done"] },
+        { "id": "f-trial", "level": "info", "message": "Photo app trial ends in 3 days", "detail": "Then $10 a month", "buttons": ["letter", "done"] }
+      ]
+    },
+    "bills": {
+      "items": [
+        { "title": "Internet, $60", "detail": "Tomorrow, on autopay", "tone": "good" },
+        { "title": "Car insurance, $312", "detail": "19 December, not on autopay", "tone": "warn" },
+        { "title": "Streaming plan, $19", "detail": "21 December, on autopay", "tone": "neutral" },
+        { "title": "Rent, $1,450", "detail": "1 January, on autopay", "tone": "good" }
+      ]
+    },
+    "review": {
+      "text": "On track. Groceries are $40 under this point last month. Eating out is $18 over budget, and two dinners made up half of it.\n\nGifts are 57% spent with 11 days to go.\n\nCar insurance is the one bill to pay by hand: $312, due on the 19th.\n\nIf the double gym charge is refunded, the month ends about $45 better."
+    }
+  }
+}

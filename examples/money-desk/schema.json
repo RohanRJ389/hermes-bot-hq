@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "title": "Money Desk",
+  "subtitle": "Reads exported statements and keeps the household budget honest",
+  "toolbar": [
+    { "id": "import", "label": "Read new statements", "type": "run_routine", "job": "statement-import", "primary": true },
+    { "id": "review", "label": "Write weekly review", "type": "send_prompt", "prompt": "Write a short weekly review of spending against budget and put it on Home." },
+    { "id": "folder", "label": "Open statements", "type": "open_path", "path": "~/Documents/statements" }
+  ],
+  "widgets": [
+    { "id": "month", "type": "kpi", "title": "December so far", "width": "full" },
+    { "id": "budget", "type": "table", "title": "Budget" },
+    { "id": "trend", "type": "timeseries", "title": "Last 12 months" },
+    {
+      "id": "flags",
+      "type": "alerts",
+      "title": "Worth a look",
+      "width": "full",
+      "empty": "Nothing unusual.",
+      "buttons": [
+        { "id": "letter", "label": "Draft message", "type": "send_prompt", "primary": true, "prompt": "Draft a message to the company about this charge. Do not send it. Update Home." },
+        { "id": "done", "label": "It's fine", "type": "run_action", "script": "done" }
+      ]
+    },
+    { "id": "bills", "type": "list", "title": "Coming up" },
+    { "id": "review", "type": "markdown", "title": "Weekly review" }
+  ]
+}

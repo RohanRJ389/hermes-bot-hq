@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "title": "Sales Pipeline",
+  "subtitle": "Reads the CRM each morning and finds the deals going quiet",
+  "toolbar": [
+    { "id": "sync", "label": "Sync CRM", "type": "run_routine", "job": "crm-sync", "primary": true },
+    { "id": "forecast", "label": "Write forecast note", "type": "send_prompt", "prompt": "Write a five-line forecast note for this month from the numbers on Home. Save it as a draft." },
+    { "id": "crm", "label": "Open CRM", "type": "open_url", "url": "https://crm.example.com" }
+  ],
+  "widgets": [
+    { "id": "numbers", "type": "kpi", "title": "This month", "width": "full" },
+    {
+      "id": "quiet",
+      "type": "alerts",
+      "title": "Going quiet",
+      "width": "full",
+      "empty": "Every deal has a next step.",
+      "buttons": [
+        { "id": "followup", "label": "Draft follow-up", "type": "send_prompt", "primary": true, "prompt": "Draft a short follow-up email for this deal based on the last call notes. Do not send it. Update Home." },
+        { "id": "done", "label": "Handled", "type": "run_action", "script": "done" }
+      ]
+    },
+    { "id": "deals", "type": "table", "title": "Closing soon", "width": "full" },
+    { "id": "trend", "type": "timeseries", "title": "Last 12 weeks" },
+    {
+      "id": "calls",
+      "type": "list",
+      "title": "Calls today",
+      "buttons": [
+        { "id": "brief", "label": "Prep me", "type": "send_prompt", "prompt": "Prepare a one-page brief for this call: who they are, open questions, and the one thing to ask for. Update Home when it is saved." }
+      ]
+    }
+  ]
+}

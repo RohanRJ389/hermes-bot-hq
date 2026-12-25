@@ -1,0 +1,18 @@
+#!/usr/bin/env python3
+"""Acknowledge one issue. Runs on a click, with no model turn.
+
+Bot HQ logs the click in home/actions.jsonl. The bot reads it on its next run
+and stops raising the issue as new.
+"""
+
+import json
+import sys
+
+click = json.load(sys.stdin)
+item = click.get("item") or {}
+
+if not item.get("id"):
+    json.dump({"ok": False, "message": "Acknowledge needs a row"}, sys.stdout)
+else:
+    detail = f"Acknowledged. {item.get('detail', '')}".strip()
+    json.dump({"ok": True, "patch": {"level": "info", "detail": detail}, "message": "Acknowledged"}, sys.stdout)

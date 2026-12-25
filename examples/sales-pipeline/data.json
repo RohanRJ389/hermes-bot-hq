@@ -1,0 +1,47 @@
+{
+  "updated_at": "2026-12-14T07:30:00Z",
+  "stale_after_minutes": 1440,
+  "widgets": {
+    "numbers": {
+      "items": [
+        { "label": "Closed won", "value": "$84,200", "delta": "+18%", "tone": "good" },
+        { "label": "Goal", "value": "$120,000", "delta": "70% there", "tone": "neutral" },
+        { "label": "Open pipeline", "value": "$486,000", "delta": "+$38k", "tone": "good" },
+        { "label": "Win rate", "value": "31%", "delta": "+4", "tone": "good" },
+        { "label": "Closing soon", "value": "5 deals", "delta": "$177,300", "tone": "neutral" },
+        { "label": "Going quiet", "value": "3 deals", "delta": "$86,500", "tone": "warn" }
+      ]
+    },
+    "quiet": {
+      "items": [
+        { "id": "d-fernhill", "level": "error", "message": "Fernhill Clinics, $42,000: no reply in 11 days", "detail": "Last call: pricing agreed, waiting on their security review", "buttons": ["followup", "done"] },
+        { "id": "d-juniper", "level": "warn", "message": "Juniper Hotels, $28,500: demo done, no next step", "detail": "They asked about booking-system import", "buttons": ["followup", "done"] },
+        { "id": "d-tide", "level": "warn", "message": "Tidewater Schools, $16,000: main contact changed jobs", "detail": "New contact may be the operations lead", "buttons": ["followup", "done"] }
+      ]
+    },
+    "deals": {
+      "columns": ["Deal", "Value", "Stage", "Chance", "Close date", "Next step"],
+      "rows": [
+        ["Brightline Dental", "$36,000", "Contract", "90%", "16 Dec", "Signature due Wednesday"],
+        ["Fernhill Clinics", "$42,000", "Review", "60%", "18 Dec", "Chase security review"],
+        ["Oak & Ash Interiors", "$19,800", "Proposal", "55%", "19 Dec", "Call today at 14:00"],
+        ["Marlow Logistics", "$51,000", "Proposal", "45%", "22 Dec", "Send revised quote"],
+        ["Juniper Hotels", "$28,500", "Demo", "30%", "30 Dec", "Book follow-up"]
+      ]
+    },
+    "trend": {
+      "series": [
+        { "label": "Pipeline $k", "points": [[1, 312], [2, 328], [3, 321], [4, 344], [5, 361], [6, 355], [7, 382], [8, 401], [9, 418], [10, 432], [11, 448], [12, 486]] },
+        { "label": "Won $k", "points": [[1, 11], [2, 18], [3, 9], [4, 22], [5, 16], [6, 27], [7, 21], [8, 19], [9, 31], [10, 24], [11, 38], [12, 46]] },
+        { "label": "New leads", "points": [[1, 24], [2, 31], [3, 28], [4, 35], [5, 30], [6, 33], [7, 41], [8, 38], [9, 44], [10, 40], [11, 47], [12, 52]] }
+      ]
+    },
+    "calls": {
+      "items": [
+        { "id": "c-harbor", "title": "10:30 Harbor Fitness", "detail": "First call, 4 locations", "tone": "neutral", "buttons": ["brief"] },
+        { "id": "c-oak", "title": "14:00 Oak & Ash Interiors", "detail": "Proposal walkthrough", "tone": "good", "buttons": ["brief"] },
+        { "id": "c-marlow", "title": "16:15 Marlow Logistics", "detail": "Wants a volume discount", "tone": "warn", "buttons": ["brief"] }
+      ]
+    }
+  }
+}

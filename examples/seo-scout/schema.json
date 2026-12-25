@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "title": "SEO Scout",
+  "subtitle": "Tracks search rankings and finds the next article to write",
+  "toolbar": [
+    { "id": "refresh", "label": "Pull rankings", "type": "run_routine", "job": "rank-check", "primary": true },
+    { "id": "plan", "label": "Plan next week", "type": "send_prompt", "prompt": "Pick three articles for next week from the ideas on Home and write a one-line brief for each. Update Home." },
+    { "id": "drafts", "label": "Open drafts", "type": "open_path", "path": "~/site/drafts" }
+  ],
+  "widgets": [
+    { "id": "numbers", "type": "kpi", "title": "Last 28 days", "width": "full" },
+    { "id": "trend", "type": "timeseries", "title": "Last 12 weeks" },
+    { "id": "movers", "type": "table", "title": "Ranking moves" },
+    {
+      "id": "ideas",
+      "type": "list",
+      "title": "Write next",
+      "width": "full",
+      "buttons": [
+        { "id": "outline", "label": "Write outline", "type": "send_prompt", "primary": true, "prompt": "Write an outline for this article: the searcher's question, headings, and pages of ours to link to. Save it in drafts and update Home." },
+        { "id": "done", "label": "Skip", "type": "run_action", "script": "done" }
+      ]
+    },
+    {
+      "id": "slipping",
+      "type": "alerts",
+      "title": "Pages slipping",
+      "buttons": [
+        { "id": "fix", "label": "Suggest fixes", "type": "send_prompt", "prompt": "Compare this page with the pages now ranking above it and suggest three concrete edits. Do not publish anything. Update Home." }
+      ]
+    },
+    { "id": "sources", "type": "sources", "title": "Sources" }
+  ]
+}
