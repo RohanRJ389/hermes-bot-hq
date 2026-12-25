@@ -279,3 +279,13 @@ wants to hand over a dataset should link to it with `open_path`.
 Nothing silently. A parse error, a bad type, or a missing widget payload
 surfaces as a warning on the bot's page and as **Home unreadable** on its
 fleet card, so the failure is visible where the data would have been.
+
+## Checking a Home without the page
+
+`hermes hermes-bot-hq preview [BOT]` prints a Home as text, using the same
+reader and validation as the page and the same two-column layout. It ends with
+a **Check** list: the page's own warnings, plus empty cards, a half-width card
+left beside blank space, items with no text, and rows of very uneven height. It is read-only, needs
+no running desktop, and exits non-zero when a Home is missing or unreadable.
+Without `BOT` it previews the profile running the command. Colours, spacing,
+and text wrapping are not represented.
