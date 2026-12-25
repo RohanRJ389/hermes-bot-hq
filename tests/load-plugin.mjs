@@ -17,6 +17,9 @@ const EXPORTED = [
   'rosterFromProfiles',
   'isBackfilledFacePng',
   'liveFace',
+  'eyesShutAt',
+  'ShapeFace',
+  'trackBlink',
   'activityStamp',
   'visibleRoster',
   'routinesFor',
@@ -51,9 +54,10 @@ const EXPORTED = [
   'copyText'
 ]
 
-export function loadPlugin({ requestResults = {}, restResults = {}, revealPath = true, openExternal = true } = {}) {
+export function loadPlugin({ requestResults = {}, restResults = {}, revealPath = true, openExternal = true, sdk = {} } = {}) {
   const source = readFileSync(new URL('../desktop/plugin.js', import.meta.url), 'utf8')
     .replace(/^import\s+\{[\s\S]*?\}\s+from '@hermes\/plugin-sdk'\r?\n/m, '')
+    .replace(/^import \* as sdk from '@hermes\/plugin-sdk'\r?\n/m, '')
     .replace(/^import .* from 'react'\r?\n/m, '')
     .replace(/^import .* from 'react\/jsx-runtime'\r?\n/m, '')
     .replace('export default {', 'const plugin = {')
@@ -111,6 +115,7 @@ export function loadPlugin({ requestResults = {}, restResults = {}, revealPath =
   }
 
   const context = {
+    sdk,
     atom: initial => {
       let value = initial
 
