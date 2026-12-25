@@ -1,10 +1,11 @@
 # Example Hermes bot dashboards
 
-Six complete Homes to copy for your own Hermes bots. All names and numbers are
+Three complete Homes to copy for your own Hermes bots. All names and numbers are
 made up, and the images are drawn by the plugin's own code. Each bot needs its
-own access to what it works on, such as your mail, CRM or statements.
+own access to what it works on, such as your mail or monitoring.
+Together they use every widget and button type Bot HQ has.
 
-[Fleet page](#all-your-bots-on-one-page) · [Uptime Watch](#uptime-watch) · [Inbox Triage](#inbox-triage) · [Sales Pipeline](#sales-pipeline) · [Money Desk](#money-desk) · [SEO Scout](#seo-scout) · [Research Desk](#research-desk) · [Copy one](#copy-one)
+[Fleet page](#all-your-bots-on-one-page) · [Uptime Watch](#uptime-watch) · [Inbox Triage](#inbox-triage) · [Research Desk](#research-desk) · [Copy one](#copy-one) · [Add yours](#add-yours)
 
 ## All your bots on one page
 
@@ -25,24 +26,6 @@ Sorts new mail and drafts the replies. You press **Send draft**. Files: [`inbox-
 
 ![Hermes bot dashboard for inbox triage: emails that need a reply, with Send draft, Rewrite shorter and Done buttons on each row](../docs/hermes-bot-dashboard-inbox-triage.png)
 
-## Sales Pipeline
-
-Reads the CRM every morning and finds the deals going quiet. You press **Draft follow-up**. Files: [`sales-pipeline/`](sales-pipeline/).
-
-![Hermes bot dashboard for a sales pipeline: revenue metrics, quiet deals with follow-up buttons, a table of closing deals and calls for today](../docs/hermes-bot-dashboard-sales-pipeline.png)
-
-## Money Desk
-
-Tracks a household budget and spots the double charge. Files: [`money-desk/`](money-desk/).
-
-![Hermes bot dashboard for personal finance: monthly spending, budget table, trends and unusual charges](../docs/hermes-bot-dashboard-money-desk.png)
-
-## SEO Scout
-
-Tracks rankings and picks the next article to write. Files: [`seo-scout/`](seo-scout/).
-
-![Hermes bot dashboard for SEO: search clicks, ranking moves, article ideas and slipping pages](../docs/hermes-bot-dashboard-seo-scout.png)
-
 ## Copy one
 
 To try one, copy its folder into a bot that has no Home yet (this overwrites
@@ -59,9 +42,8 @@ real: `run_routine` needs a routine with the name in `schema.json`, and
 `send_prompt` starts a real turn. Change the routine names, paths and links to
 yours, then ask the bot to fill `data.json` with its own numbers.
 
-The scripts in `actions/` only update the page. **Acknowledge** marks a row,
-**Done**, **Handled**, **It's fine** and **Skip** hide it, and the click is
-logged for the bot to read on its next run.
+The scripts in `actions/` only update the page. **Acknowledge** marks a row and
+**Done** hides it. The click is logged for the bot to read on its next run.
 
 ## Research Desk
 
@@ -85,3 +67,11 @@ The findings line buttons show both kinds of click. **Genuine** is a
 with no chat turn. Your first click asks you to approve that script.
 **Escalate** is a `send_prompt`, because the bot has to write the email to
 the owning team. Full reference: `../docs/home-contract.md`.
+
+## Add yours
+
+Built a Home for a different kind of bot? Share it here so others can copy it.
+Add a folder with `schema.json`, `data.json` and any `actions/`, using made-up
+data, and open a pull request. See
+[issue 12](https://github.com/RohanRJ389/hermes-bot-hq/issues/12) and
+[CONTRIBUTING.md](../CONTRIBUTING.md).

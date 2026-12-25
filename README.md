@@ -21,10 +21,10 @@ hermes plugins install hermes-bot-hq
 <p align="center">
   <a href="examples/README.md"><img src="docs/hermes-bots-fleet-thumb.png" width="32%" alt="Bot HQ fleet page with several Hermes bots, their status and next routine"></a>
   <a href="examples/inbox-triage/README.md"><img src="docs/hermes-bot-dashboard-inbox-triage-thumb.png" width="32%" alt="Hermes bot dashboard for inbox triage with Send draft buttons"></a>
-  <a href="examples/money-desk/README.md"><img src="docs/hermes-bot-dashboard-money-desk-thumb.png" width="32%" alt="Hermes bot dashboard for personal finance with a budget table and trends"></a>
+  <a href="examples/uptime-watch/README.md"><img src="docs/hermes-bot-dashboard-uptime-watch-thumb.png" width="32%" alt="Hermes bot dashboard for uptime monitoring with metrics, alerts and Investigate buttons"></a>
 </p>
 
-**[See all example dashboards](examples/README.md)**, full size and ready to copy. They use made-up data.
+**[See all example dashboards](examples/README.md)**, full size and ready to copy. They use made-up data. Built one of your own? [Add it](https://github.com/RohanRJ389/hermes-bot-hq/issues/12).
 
 ## Set up
 
