@@ -50,7 +50,8 @@ To try one, copy its folder into a bot that has no Home yet (this overwrites
 
 ```bash
 mkdir -p ~/.hermes/profiles/<bot>/home
-cp -R uptime-watch/. ~/.hermes/profiles/<bot>/home/
+cd uptime-watch
+cp -R schema.json data.json actions ~/.hermes/profiles/<bot>/home/
 ```
 
 The page shows as **Stale** because the sample dates are old. The buttons are

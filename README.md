@@ -19,9 +19,9 @@ hermes plugins install hermes-bot-hq
 - **Safe by design.** Bots fill in fixed widgets. Their HTML or JavaScript never runs, and a script runs only after you approve it.
 
 <p align="center">
-  <a href="examples/README.md#all-your-bots-on-one-page"><img src="docs/hermes-bots-fleet-thumb.png" width="32%" alt="Bot HQ fleet page with several Hermes bots, their status and next routine"></a>
-  <a href="examples/README.md#inbox-triage"><img src="docs/hermes-bot-dashboard-inbox-triage-thumb.png" width="32%" alt="Hermes bot dashboard for inbox triage with Send draft buttons"></a>
-  <a href="examples/README.md#money-desk"><img src="docs/hermes-bot-dashboard-money-desk-thumb.png" width="32%" alt="Hermes bot dashboard for personal finance with a budget table and trends"></a>
+  <a href="examples/README.md"><img src="docs/hermes-bots-fleet-thumb.png" width="32%" alt="Bot HQ fleet page with several Hermes bots, their status and next routine"></a>
+  <a href="examples/inbox-triage/README.md"><img src="docs/hermes-bot-dashboard-inbox-triage-thumb.png" width="32%" alt="Hermes bot dashboard for inbox triage with Send draft buttons"></a>
+  <a href="examples/money-desk/README.md"><img src="docs/hermes-bot-dashboard-money-desk-thumb.png" width="32%" alt="Hermes bot dashboard for personal finance with a budget table and trends"></a>
 </p>
 
 **[See all example dashboards](examples/README.md)**, full size and ready to copy. They use made-up data.
