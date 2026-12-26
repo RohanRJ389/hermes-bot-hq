@@ -1,0 +1,17 @@
+#!/usr/bin/env python3
+"""Clear one row from the page. Runs on a click, with no model turn.
+
+Bot HQ logs the click in home/actions.jsonl. The bot reads it on its next run
+and leaves the row out of data.json.
+"""
+
+import json
+import sys
+
+click = json.load(sys.stdin)
+item = click.get("item") or {}
+
+if not item.get("id"):
+    json.dump({"ok": False, "message": "This button needs a row"}, sys.stdout)
+else:
+    json.dump({"ok": True, "hide": True, "message": "Cleared"}, sys.stdout)

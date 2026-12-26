@@ -1,0 +1,52 @@
+{
+  "updated_at": "2026-12-14T09:00:00Z",
+  "stale_after_minutes": 120,
+  "widgets": {
+    "today": {
+      "items": [
+        { "label": "Need a reply", "value": "4", "delta": "of 63 new", "tone": "good" },
+        { "label": "Drafts ready", "value": "4", "tone": "neutral" },
+        { "label": "Filed for you", "value": "52", "delta": "+9", "tone": "neutral" },
+        { "label": "Oldest waiting", "value": "2 days", "tone": "warn" },
+        { "label": "Time to reply", "value": "6 h", "delta": "was 19 h", "tone": "good" },
+        { "label": "Waiting on others", "value": "4", "tone": "neutral" }
+      ]
+    },
+    "reply": {
+      "items": [
+        { "id": "m-lease", "title": "Priya Nair: Studio lease renewal, answer by Friday", "detail": "Draft: accept 12 months, ask to keep the current rate", "tone": "bad", "buttons": ["send", "rewrite", "done"] },
+        { "id": "m-workshop", "title": "Tom Okafor: Can you run the March workshop?", "detail": "Draft: yes to 12 March, needs a room for 20", "tone": "warn", "buttons": ["send", "rewrite", "done"] },
+        { "id": "m-invoice", "title": "Lumen Print: Invoice 2207 looks short by $180", "detail": "Draft: you are right, corrected invoice attached", "tone": "warn", "buttons": ["send", "rewrite", "done"] },
+        { "id": "m-intro", "title": "Sofia Lindqvist: Intro to the Harbor team", "detail": "Draft: thanks, offers Tuesday or Thursday morning", "tone": "neutral", "buttons": ["send", "rewrite", "done"] }
+      ]
+    },
+    "mix": {
+      "columns": ["Type", "New", "What I did"],
+      "rows": [
+        ["Needs you", "4", "Drafted replies"],
+        ["Receipts", "11", "Filed to Finance"],
+        ["Newsletters", "19", "Added to digest"],
+        ["Calendar", "7", "Accepted 5, held 2"],
+        ["Promotions", "22", "Archived"]
+      ]
+    },
+    "waiting": {
+      "items": [
+        { "id": "w-contract", "title": "Signed contract from Alder & Co", "detail": "Asked 5 days ago", "tone": "bad", "buttons": ["nudge"] },
+        { "id": "w-photos", "title": "Product photos from Mei", "detail": "Asked 3 days ago", "tone": "warn", "buttons": ["nudge"] },
+        { "id": "w-quote", "title": "Quote for the new sign", "detail": "Asked yesterday", "tone": "neutral", "buttons": ["nudge"] },
+        { "id": "w-dates", "title": "Workshop dates from the library", "detail": "Asked yesterday", "tone": "neutral", "buttons": ["nudge"] }
+      ]
+    },
+    "volume": {
+      "series": [
+        { "label": "New mail", "points": [[1, 71], [2, 66], [3, 74], [4, 69], [5, 28], [6, 22], [7, 80], [8, 77], [9, 72], [10, 84], [11, 70], [12, 31], [13, 26], [14, 63]] },
+        { "label": "Needed you", "points": [[1, 14], [2, 13], [3, 12], [4, 13], [5, 4], [6, 3], [7, 11], [8, 10], [9, 8], [10, 9], [11, 7], [12, 2], [13, 2], [14, 4]] },
+        { "label": "Hours to reply", "points": [[1, 19], [2, 18], [3, 18], [4, 16], [5, 17], [6, 15], [7, 13], [8, 12], [9, 11], [10, 9], [11, 8], [12, 8], [13, 7], [14, 6]] }
+      ]
+    },
+    "digest": {
+      "text": "Shipping rates rise 4% on 1 January.\n\nTwo suppliers now offer recycled mailers at the same price.\n\nThe city market opens spring stall bookings on Thursday."
+    }
+  }
+}
