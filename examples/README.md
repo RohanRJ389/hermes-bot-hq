@@ -20,3 +20,16 @@ The findings line buttons show both kinds of click. **Genuine** is a
 with no chat turn. Your first click asks you to approve that script.
 **Escalate** is a `send_prompt`, because the bot has to write the email to
 the owning team. Full reference: `../docs/home-contract.md`.
+
+## Personal finance example
+
+`personal-finance/` is a second complete pair, for a bot that tracks a
+monthly budget. It uses a `kpi` summary, an `alerts` card for categories over
+budget, a `table` of budget against spending, and `list` cards for upcoming
+bills and savings goals, plus one `send_prompt` toolbar button that asks the
+bot to review the month. Every amount is made up. Copy it the same way:
+
+```bash
+mkdir -p ~/.hermes/profiles/<bot>/home
+cp personal-finance/schema.json personal-finance/data.json ~/.hermes/profiles/<bot>/home/
+```
