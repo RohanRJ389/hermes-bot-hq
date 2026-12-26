@@ -8,7 +8,7 @@
   "widgets": [
     { "id": "summary", "type": "kpi", "title": "This month" },
     { "id": "alerts", "type": "alerts", "title": "Needs attention" },
-    { "id": "budgets", "type": "table", "title": "Budget by category", "columns": ["Category", "Budget", "Spent", "Left"] },
+    { "id": "budgets", "type": "table", "title": "Budget by category" },
     { "id": "bills", "type": "list", "title": "Upcoming bills" },
     { "id": "goals", "type": "list", "title": "Savings goals" }
   ]
