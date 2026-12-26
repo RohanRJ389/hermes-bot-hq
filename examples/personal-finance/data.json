@@ -1,0 +1,43 @@
+{
+  "updated_at": "2026-12-26T09:00:00Z",
+  "stale_after_minutes": 1440,
+  "note": "Example data only. Every amount, bill and goal here is made up.",
+  "widgets": {
+    "summary": {
+      "items": [
+        { "label": "Income", "value": "£2,400", "tone": "good" },
+        { "label": "Spent", "value": "£1,685", "delta": "70% of income", "tone": "neutral" },
+        { "label": "Saved", "value": "£300", "delta": "on target", "tone": "good" },
+        { "label": "Left to spend", "value": "£415", "tone": "neutral" }
+      ]
+    },
+    "alerts": {
+      "items": [
+        { "level": "warn", "message": "Eating out is over budget", "detail": "£212 spent against a £180 budget, with a week left in the month." },
+        { "level": "info", "message": "Energy bill rises next month", "detail": "The example supplier moves the direct debit from £96 to £104 in January." }
+      ]
+    },
+    "budgets": {
+      "rows": [
+        ["Rent", "£850", "£850", "£0"],
+        ["Groceries", "£320", "£268", "£52"],
+        ["Transport", "£140", "£121", "£19"],
+        ["Eating out", "£180", "£212", "-£32"],
+        ["Subscriptions", "£45", "£45", "£0"]
+      ]
+    },
+    "bills": {
+      "items": [
+        { "id": "energy", "title": "Energy direct debit", "detail": "£96 due on 3 January", "tone": "neutral" },
+        { "id": "broadband", "title": "Broadband", "detail": "£32 due on 8 January", "tone": "neutral" },
+        { "id": "card", "title": "Credit card payment", "detail": "£150 due on 12 January, pay in full to avoid interest", "tone": "warn" }
+      ]
+    },
+    "goals": {
+      "items": [
+        { "id": "emergency-fund", "title": "Emergency fund", "detail": "£2,100 of £3,000 saved", "tone": "good" },
+        { "id": "holiday", "title": "Holiday", "detail": "£450 of £1,200 saved", "tone": "neutral" }
+      ]
+    }
+  }
+}
