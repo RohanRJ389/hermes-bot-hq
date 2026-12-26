@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "title": "Personal finance",
+  "subtitle": "Budgets, bills and savings at a glance",
+  "toolbar": [
+    { "id": "review-spending", "label": "Review this month", "type": "send_prompt", "prompt": "Review my spending this month against the budget in my Home data. Flag any category that is over budget and suggest one change. Do not move any money." }
+  ],
+  "widgets": [
+    { "id": "summary", "type": "kpi", "title": "This month" },
+    { "id": "alerts", "type": "alerts", "title": "Needs attention" },
+    { "id": "budgets", "type": "table", "title": "Budget by category", "columns": ["Category", "Budget", "Spent", "Left"] },
+    { "id": "bills", "type": "list", "title": "Upcoming bills" },
+    { "id": "goals", "type": "list", "title": "Savings goals" }
+  ]
+}
