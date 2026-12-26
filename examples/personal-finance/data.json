@@ -18,6 +18,7 @@
       ]
     },
     "budgets": {
+      "columns": ["Category", "Budget", "Spent", "Left"],    
       "rows": [
         ["Rent", "£850", "£850", "£0"],
         ["Groceries", "£320", "£268", "£52"],
