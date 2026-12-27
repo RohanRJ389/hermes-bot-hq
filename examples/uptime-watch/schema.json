@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "title": "Uptime Watch",
+  "subtitle": "Checks the shop and its services every 10 minutes",
+  "toolbar": [
+    { "id": "check", "label": "Run checks now", "type": "run_routine", "job": "uptime-check", "primary": true },
+    { "id": "status", "label": "Draft status update", "type": "send_prompt", "prompt": "Draft a short customer-facing status update for the open issues on this dashboard. Save it as a draft; do not publish it." },
+    { "id": "runbook", "label": "Open runbook", "type": "open_path", "path": "~/ops/runbook.md" }
+  ],
+  "widgets": [
+    { "id": "health", "type": "kpi", "title": "Right now", "width": "full" },
+    {
+      "id": "issues",
+      "type": "alerts",
+      "title": "Needs you",
+      "width": "full",
+      "empty": "Nothing needs you.",
+      "buttons": [
+        { "id": "investigate", "label": "Investigate", "type": "send_prompt", "primary": true, "prompt": "Investigate this issue: check logs, recent deploys and related metrics. Put the likely cause on this row and update Home." },
+        { "id": "rollback", "label": "Plan rollback", "type": "send_prompt", "prompt": "Write the rollback plan for the deploy behind this issue. Do not run it. Put a one-line summary on this row and update Home." },
+        { "id": "ack", "label": "Acknowledge", "type": "run_action", "script": "acknowledge" }
+      ]
+    },
+    { "id": "trends", "type": "timeseries", "title": "Last 24 hours" },
+    { "id": "services", "type": "table", "title": "Services" },
+    { "id": "deploys", "type": "list", "title": "Recent deploys" },
+    { "id": "summary", "type": "markdown", "title": "Overnight" }
+  ]
+}

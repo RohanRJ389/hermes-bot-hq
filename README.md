@@ -1,122 +1,90 @@
-# Bot HQ
+# Bot HQ: dashboards for your Hermes Agent bots
 
-### **Beyond the chat.**
+**Beyond the chat.** Your bot already did the work. Stop reading paragraphs about it.
 
-It’s 2026. AI can monitor systems, run routines, analyze data, manage tasks, and make decisions — yet our primary interface for all of it is still a box of text.
-
-**Why read a paragraph when you could see the answer? Why write one when you could just click?**
-
-A Hermes bot is purpose-built: a small, known job, and a small, known set of next steps. Chat is for when the next sentence is unpredictable. A Home is for when the work is already on the page and the user should click Review or Escalate instead of typing it again.
-
-Bot HQ gives your Hermes bots a visual, interactive interface instead of forcing everything through chat.
-
-Each bot gets its own **Home** — a dynamic dashboard built around what that bot actually does. See status, metrics, alerts, tasks, routines, and buttons at a glance. **Interact with your bot directly through the interface — trigger declared moves, run routines, change things, and use chat when conversation is actually useful.**
-
-And when you have multiple bots, Bot HQ brings them together in one place.
-
-**Your bots. Their Homes. One HQ.**
-
-The bot owns the data. Bot HQ turns it into an interface.
-
-![Bot HQ for Hermes bots — beyond the chat](docs/bot-hq-infographic.png)
-
----
-
-*Part of [AgentRealm](https://agentrealm.dev/) — tools for always-on agents like Hermes, OpenClaw, and similar.*
-
-## Set up
-
-Do these in order. Skip nothing; the page and the dashboard reader are separate switches, and both start off.
-
-**1. Install the plugin**
+Bot HQ is a free [Hermes Agent](https://github.com/NousResearch/hermes-agent) desktop plugin that gives every bot its own dashboard. See the answer, click the next step.
 
 ```bash
 hermes plugins install hermes-bot-hq
 ```
 
-Bot HQ is in the Hermes plugin catalog, so the name is enough.
+![Hermes Agent chat next to a Bot HQ bot dashboard: a long text reply and a typed request, next to the same report as metrics, alerts and trends where one click on Investigate does the same job](docs/hermes-agent-chat-vs-bot-dashboard.png)
 
-**2. Turn on the page**
+## Why use a bot dashboard instead of chat?
 
-In Hermes Desktop: **Capabilities → Plugins → Bot HQ** (older versions: **Settings → Plugins**). The desktop half is opt-in, so it stays off until you flip this on. Installing alone, `hermes hermes-bot-hq setup`, and **Reload desktop plugins** do not enable it.
+- **See it at a glance.** Metrics, trends, tables and alerts instead of a wall of text.
+- **Act in one click.** Send the draft, investigate the alert, run the routine. No prompt to type.
+- **Watch every bot at once.** One page shows who is working, whose routine failed and whose numbers are stale.
+- **Nothing to design.** The bot builds its own dashboard and updates it as it works.
+- **Safe by design.** Bots fill in fixed widgets. Their HTML or JavaScript never runs, and a script runs only after you approve it.
 
-If Bot HQ is not listed, press the refresh icon on the Plugins tab, or fully quit Hermes (`Cmd+Q`) and reopen it.
+<p align="center">
+  <a href="examples/README.md"><img src="docs/hermes-bots-fleet-thumb.png" width="32%" alt="Bot HQ fleet page with several Hermes bots, their status and next routine"></a>
+  <a href="examples/inbox-triage/README.md"><img src="docs/hermes-bot-dashboard-inbox-triage-thumb.png" width="32%" alt="Hermes bot dashboard for inbox triage with Send draft buttons"></a>
+  <a href="examples/uptime-watch/README.md"><img src="docs/hermes-bot-dashboard-uptime-watch-thumb.png" width="32%" alt="Hermes bot dashboard for uptime monitoring with metrics, alerts and Investigate buttons"></a>
+</p>
 
-**3. Turn on the dashboard reader for every bot**
+**[See all example dashboards](examples/README.md)**, full size and ready to copy. They use made-up data. Built one of your own? [Add it](https://github.com/RohanRJ389/hermes-bot-hq/issues/12).
 
-```bash
-hermes hermes-bot-hq setup
-```
+## Set up
 
-Sets it up on all your bots at once. Run it again any time you add a new bot — it only touches the ones that need it. It does not restart anything: if a bot's Home then says **Home unreadable**, fully quit Hermes (`Cmd+Q`) and reopen it.
+The page and the dashboard reader are separate switches, and both start off, so do all four steps.
 
-Prefer to do it by hand for one bot? See [Manual setup](#manual-setup).
+1. **Install:** `hermes plugins install hermes-bot-hq`
+2. **Turn on the page:** in Hermes Desktop, go to **Capabilities → Plugins → Bot HQ** (older versions: **Settings → Plugins**). Not listed? Press the refresh icon on the Plugins tab, or fully quit Hermes (`Cmd+Q`) and reopen it.
+3. **Turn on the reader for every bot:** `hermes hermes-bot-hq setup`. Run it again whenever you add a bot.
+4. **Open it:** click **Bot HQ** in the sidebar. If it is missing, press `Cmd+K` and run **Reload desktop plugins**.
 
-**4. Open it**
+If you see **Home unreadable**, fully quit Hermes and reopen it. If you see **Dashboards unavailable**, run step 3 again.
 
-Click **Bot HQ** in the sidebar. (If it is missing, press `Cmd+K`, run **Reload desktop plugins**, and look again.)
+### Give a bot its dashboard
 
-You should see every local bot. If a yellow **Dashboards unavailable** bar appears at the top, run `hermes hermes-bot-hq setup` again.
+Click the bot, click **Copy and open chat**, paste and send. The bot builds its own Home. Come back and refresh if it does not show up right away.
 
-**Adding a bot later?** Just run `hermes hermes-bot-hq setup` again — same command, it only sets up the new one.
-
-This is an early cut — more features are coming. On GitHub, **Watch → Custom → Releases** so you hear about them; a **star** is appreciated if it already helps, but it does not subscribe you to updates. To pull a new version onto your machine:
-
-```bash
-hermes plugins update hermes-bot-hq
-```
-
-## Get a dashboard on a bot
-
-1. Click the bot.
-2. If it has no dashboard yet, click **Copy and open chat**.
-3. Paste into the chat and send.
-
-The bot writes its own Home. Come back to Bot HQ and refresh if it does not show up right away.
-
-To refresh that dashboard on a schedule, add the skill to the routine that already does the work:
+To keep it fresh, add the skill to the routine that already does the work:
 
 ```bash
 hermes cron edit <job-id> --add-skill hermes-bot-hq:bot-home
 ```
 
-## Other ways to install
+### Update
 
-- **From GitHub:** `hermes plugins install RohanRJ389/hermes-bot-hq` installs the latest code from the repo instead of the version pinned in the catalog.
+```bash
+hermes plugins update hermes-bot-hq
+```
+
+New features are on the way. **Watch → Custom → Releases** on GitHub tells you when; a **star** helps others find it.
+
+<details>
+<summary><b>Other ways to install, and manual setup</b></summary>
+
+- **From GitHub:** `hermes plugins install RohanRJ389/hermes-bot-hq` installs the latest code instead of the version pinned in the catalog.
 - **From Desktop, no terminal:** paste `hermes://plugin/install?repo=RohanRJ389/hermes-bot-hq` into Hermes. That is an install link the app handles, not a website.
-- **From a git clone:** put the repo at `~/.hermes/plugins/hermes-bot-hq`, then do steps 2–4 above.
+- **From a git clone:** put the repo at `~/.hermes/plugins/hermes-bot-hq`, then do steps 2–4.
 
-## Manual setup
-
-Prefer to enable it on one bot by hand instead of running `setup`?
+To enable it on one bot by hand instead of running `setup`, run this, then fully quit and reopen Hermes:
 
 ```bash
 ln -s ~/.hermes/plugins/hermes-bot-hq ~/.hermes/profiles/<bot>/plugins/hermes-bot-hq
 hermes -p <bot> plugins enable hermes-bot-hq --no-allow-tool-override
 ```
 
-Then fully quit and reopen Hermes so that bot's backend restarts.
+</details>
 
-## What you get
+<details>
+<summary><b>How it works, and known limits</b></summary>
 
-- A fleet page: every Hermes profile, no signup or register step.
-- Per bot: status, next routine, and a dashboard the bot publishes as `home/schema.json` + `home/data.json` in its profile.
-- Buttons the bot declares (`run_routine`, `open_chat`, `open_path`, `open_url`, `send_prompt`, `run_action`) on the toolbar, as a `buttons` card, or on list/alert lines — plus an optional one-line composer.
-- `run_action` buttons run a script the bot wrote in `home/actions/` with no chat turn, once you have approved that file. Clicks are logged to `home/actions.jsonl` for the bot to read on its next run.
-- The widget list is fixed on purpose, so a dashboard cannot rearrange itself overnight and no bot-authored HTML or JavaScript ever runs. Existing Homes keep their `actions` strip after upgrade.
+- Every Hermes profile appears by itself. A bot publishes its Home as `home/schema.json` (layout) and `home/data.json` (values).
+- Buttons can run a routine, send the bot a prompt, run an approved script, or open a chat, file or link. Script clicks are logged for the bot to read on its next run.
+- The full format is in [`docs/home-contract.md`](docs/home-contract.md).
+- Desktop only today. The Hermes web dashboard is the natural next step.
+- Bots on remote gateways show status but no dashboard.
+- Optional desktop features are detected, so a missing one is skipped instead of breaking the page.
 
-The data contract is [`docs/home-contract.md`](docs/home-contract.md). A complete file pair lives in `examples/`.
+</details>
 
 ## Contribute
 
-Issues and pull requests are welcome. MIT, no CLA. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to run from a clone, where to change what, tests, and ideas that would help.
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). MIT licensed, no CLA; see [LICENSE](LICENSE).
 
-## Known limits
-
-- The fleet UI is Desktop-only today. The Home reader is already HTTP, so the Hermes web dashboard is the natural next surface — it does not exist yet.
-- `~/.hermes/plugins` is scanned locally, so bots on remote gateways get roster and status but no dashboard.
-- The desktop SDK moves quickly; optional capabilities are feature-detected and degrade rather than throw.
-
-## License
-
-MIT — see [LICENSE](LICENSE).
+*Part of [AgentRealm](https://agentrealm.dev/): tools for always-on agents like Hermes, OpenClaw, and similar.*

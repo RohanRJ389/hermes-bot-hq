@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "title": "Inbox Triage",
+  "subtitle": "Sorts new mail every half hour and drafts the replies",
+  "composer": true,
+  "toolbar": [
+    { "id": "sort", "label": "Sort new mail", "type": "run_routine", "job": "inbox-sweep", "primary": true },
+    { "id": "digest", "label": "Summarize newsletters", "type": "send_prompt", "prompt": "Summarize today's newsletters in five bullets and put them in the digest on Home." },
+    { "id": "mail", "label": "Open mail", "type": "open_url", "url": "https://mail.example.com" }
+  ],
+  "widgets": [
+    { "id": "today", "type": "kpi", "title": "Today", "width": "full" },
+    {
+      "id": "reply",
+      "type": "list",
+      "title": "Needs your reply",
+      "width": "full",
+      "empty": "Inbox clear.",
+      "buttons": [
+        { "id": "send", "label": "Send draft", "type": "send_prompt", "primary": true, "prompt": "Send the reply you drafted for this email exactly as written, then update Home." },
+        { "id": "rewrite", "label": "Rewrite shorter", "type": "send_prompt", "prompt": "Rewrite the draft reply for this email to be half as long. Do not send it. Update Home." },
+        { "id": "done", "label": "Done", "type": "run_action", "script": "done" }
+      ]
+    },
+    { "id": "mix", "type": "table", "title": "What came in" },
+    {
+      "id": "waiting",
+      "type": "list",
+      "title": "Waiting on others",
+      "buttons": [
+        { "id": "nudge", "label": "Nudge", "type": "send_prompt", "prompt": "Draft a friendly one-line nudge for this thread. Do not send it. Update Home." }
+      ]
+    },
+    { "id": "volume", "type": "timeseries", "title": "Last 14 days" },
+    { "id": "digest", "type": "markdown", "title": "Newsletter digest" }
+  ]
+}
