@@ -349,14 +349,6 @@ test('refreshDashboard invalidates the plugin then refetches that bot Home', asy
   ])
 })
 
-test('a 30s cli.exec RPC timeout is not treated as unreachable', () => {
-  const { isCliExecTimeout } = loadPlugin()
-
-  assert.equal(isCliExecTimeout(new Error('request timed out after 30s: cli.exec')), true)
-  assert.equal(isCliExecTimeout(new Error('the gateway refused that command')), false)
-  assert.equal(isCliExecTimeout(new Error('boom')), false)
-})
-
 test('the unpublished-Home prompt names the skill and the two files', () => {
   const { HOME_BOOTSTRAP_PROMPT } = loadPlugin()
 
@@ -567,4 +559,30 @@ test('a prompt sent through cli.exec clears Working as soon as the call returns'
   await plugin.deliverPrompt('researcher', 'refresh the numbers', { setProcessing: value => flags.push(value) })
 
   assert.deepEqual(flags, [true, false])
+})
+
+test('the prompt request outlives the run, so Desktop never gives up on a working bot', async () => {
+  const plugin = loadPlugin({ requestResults: { 'cli.exec': { blocked: false, code: 0, output: 'done' } } })
+
+  await plugin.sendPrompt('researcher', 'refresh the numbers')
+
+  const { params, timeoutMs } = cliCall(plugin)
+
+  assert.ok(timeoutMs > params.timeout * 1000, 'the request must wait longer than the run may take')
+})
+
+test('a run that is stopped or fails clears Working, keeps the prompt, and does not claim the bot was unreachable', async () => {
+  const plugin = loadPlugin({ requestResults: { 'cli.exec': { blocked: false, code: 1, output: 'interrupted' } } })
+  const flags = []
+  let sent = false
+
+  await plugin.deliverPrompt('researcher', 'refresh the numbers', {
+    setProcessing: value => flags.push(value),
+    onSent: () => (sent = true)
+  })
+
+  assert.deepEqual(flags, [true, false])
+  assert.equal(sent, false)
+  assert.equal(plugin.notifications.length, 1)
+  assert.equal(plugin.notifications[0].message, 'researcher did not finish')
 })
