@@ -60,6 +60,25 @@ test('a run the scheduler refused says it was not started', async () => {
   assert.match(plugin.notifications[0].message, /not started: Already being fired/)
 })
 
+test('a run longer than the 60s plugin limit is still running, not failed', async () => {
+  const late = new Error(`Error invoking remote method 'hermes:api': Error: 504: {"detail":"plugin 'hermes-bot-hq' did not answer within 60s"}`)
+  const plugin = loadPlugin({ restResults: { '/home/bot/run-routine': late } })
+
+  await plugin.performAction('bot', { id: 'r', label: 'Run now', type: 'run_routine', job: 'Digest' })
+
+  assert.equal(plugin.notifications.length, 1)
+  assert.equal(plugin.notifications[0].kind, 'info')
+  assert.match(plugin.notifications[0].message, /Digest is still running/)
+})
+
+test('any other routine error is still reported as a failure', async () => {
+  const plugin = loadPlugin({ restResults: { '/home/bot/run-routine': new Error('404: no routine matching') } })
+
+  await plugin.performAction('bot', { id: 'r', label: 'Run now', type: 'run_routine', job: 'Digest' })
+
+  assert.equal(plugin.notifications[0].kind, 'error')
+})
+
 test('open_url and open_path use the OS door, not a navigation', async () => {
   const plugin = loadPlugin()
 

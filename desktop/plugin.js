@@ -1975,12 +1975,25 @@ async function approvePendingAction() {
  *  Not `cron.manage`: that RPC exposes list/add/remove/pause/resume and has no
  *  run verb, so the backend calls the same code path `hermes cron run` uses. */
 async function runRoutine(bot, job) {
-  const result = await pluginCtx.rest(`/home/${encodeURIComponent(bot)}/run-routine`, {
-    method: 'POST',
-    body: { job },
-    // A manual run can execute inline and drive a full agent turn.
-    timeoutMs: 300_000
-  })
+  let result
+
+  try {
+    result = await pluginCtx.rest(`/home/${encodeURIComponent(bot)}/run-routine`, {
+      method: 'POST',
+      body: { job },
+      // A manual run can execute inline and drive a full agent turn.
+      timeoutMs: 300_000
+    })
+  } catch (error) {
+    // Hermes answers 504 after 60s, but the run carries on.
+    if (!/\b504:/.test(String(error?.message || error))) {
+      throw error
+    }
+
+    host.notify({ kind: 'info', message: `${job} is still running. Its result will show under Routines.` })
+
+    return
+  }
 
   queryClient.invalidateQueries({ queryKey: [PLUGIN_ID] })
 
