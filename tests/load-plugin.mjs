@@ -44,8 +44,9 @@ const EXPORTED = [
   'deliverPrompt',
   'awaitBotChatIdle',
   'refreshDashboard',
-  'isCliExecTimeout',
   'runRoutine',
+  'RoutineRow',
+  'backendProblem',
   'LIVE_EVENT_TYPES',
   'subscribeLiveUpdates',
   'toEpochMs',
@@ -77,8 +78,8 @@ export function loadPlugin({ requestResults = {}, restResults = {}, revealPath =
   const host = {
     state: {},
     // Same result forms as `rest` below: a value, an Error, or a function of the call count.
-    request: (method, params) => {
-      requests.push({ method, params })
+    request: (method, params, timeoutMs) => {
+      requests.push({ method, params, timeoutMs })
 
       let result = requestResults[method]
 

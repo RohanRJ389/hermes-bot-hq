@@ -98,6 +98,9 @@ const runningActions = new Set()
 
 const RUN_ACTION_TIMEOUT_MS = 45_000
 
+/** The longest run `cli.exec` allows. */
+const CLI_EXEC_TIMEOUT_S = 600
+
 /* ------------------------------------------------------------------ *
  * jsx helper
  * ------------------------------------------------------------------ */
@@ -693,14 +696,22 @@ function FleetHeader({ count, busyCount, onRefresh, query, setQuery }) {
   )
 }
 
-function BackendHint() {
+/** Why Homes cannot be read. Hermes sends plugin requests to the bot whose chat
+ *  is open, and answers 404 when that bot does not have this plugin. */
+function backendProblem(error, chatBot) {
+  return /\b404:/.test(String(error?.message || error)) && chatBot
+    ? `Dashboards unavailable — the open chat belongs to ${chatBot}, which does not have Bot HQ enabled. Open another bot's chat, or run "hermes hermes-bot-hq setup" to enable it for every bot.`
+    : 'Dashboards unavailable — add hermes-bot-hq to plugins.enabled and restart the backend. Status and routines still work.'
+}
+
+function BackendHint({ error, chatBot }) {
   return h(
     'div',
     {
       className: 'border-b px-6 py-2 text-[0.6875rem]',
       style: { borderColor: 'var(--ui-stroke-secondary)', color: 'var(--ui-text-tertiary)' }
     },
-    'Dashboards unavailable — add hermes-bot-hq to plugins.enabled and restart the backend. Status and routines still work.'
+    backendProblem(error, chatBot)
   )
 }
 
@@ -750,7 +761,7 @@ function FleetPage() {
         queryClient.invalidateQueries({ queryKey: [AVATAR_QUERY_KEY] })
       }
     }),
-    index.isError ? h(BackendHint, {}) : null,
+    index.isError ? h(BackendHint, { error: index.error, chatBot: focusedProfile }) : null,
     h(
       ScrollArea,
       { className: 'flex-1' },
@@ -873,7 +884,7 @@ function TableWidget({ payload }) {
   )
 }
 
-function ListWidget({ payload, widget, bot, processing, setProcessing, homeUpdatedAt }) {
+function ListWidget({ payload, widget, bot, processing, setProcessing }) {
   const items = payload?.items || []
   const declared = widget?.buttons || []
 
@@ -909,8 +920,7 @@ function ListWidget({ payload, widget, bot, processing, setProcessing, homeUpdat
           item,
           widgetId: widget?.id,
           processing,
-          setProcessing,
-          homeUpdatedAt
+          setProcessing
         })
       )
     )
@@ -1076,7 +1086,7 @@ function SourcesWidget({ payload }) {
   )
 }
 
-function AlertsWidget({ payload, widget, bot, processing, setProcessing, homeUpdatedAt }) {
+function AlertsWidget({ payload, widget, bot, processing, setProcessing }) {
   const items = payload?.items || []
   const declared = widget?.buttons || []
 
@@ -1102,15 +1112,14 @@ function AlertsWidget({ payload, widget, bot, processing, setProcessing, homeUpd
           item,
           widgetId: widget?.id,
           processing,
-          setProcessing,
-          homeUpdatedAt
+          setProcessing
         })
       )
     )
   )
 }
 
-function LineButtons({ bot, declared, item, widgetId, processing, setProcessing, homeUpdatedAt }) {
+function LineButtons({ bot, declared, item, widgetId, processing, setProcessing }) {
   const ids = item?.buttons || []
 
   if (!ids.length || !declared?.length) {
@@ -1138,7 +1147,7 @@ function LineButtons({ bot, declared, item, widgetId, processing, setProcessing,
             size: 'sm',
             variant: action.primary ? 'default' : 'secondary',
             disabled: processing,
-            onClick: () => void runDeclaredButton(bot, action, { item, widgetId, processing, setProcessing, homeUpdatedAt })
+            onClick: () => void runDeclaredButton(bot, action, { item, widgetId, processing, setProcessing })
           },
           action.label
         )
@@ -1147,14 +1156,14 @@ function LineButtons({ bot, declared, item, widgetId, processing, setProcessing,
   )
 }
 
-function ButtonsWidget({ widget, bot, processing, setProcessing, homeUpdatedAt }) {
+function ButtonsWidget({ widget, bot, processing, setProcessing }) {
   const buttons = widget?.buttons || []
 
   if (!buttons.length) {
     return h('div', { className: 'text-xs', style: { color: 'var(--ui-text-tertiary)' } }, 'no buttons')
   }
 
-  return h(ButtonStrip, { bot, buttons, widgetId: widget?.id, processing, setProcessing, homeUpdatedAt })
+  return h(ButtonStrip, { bot, buttons, widgetId: widget?.id, processing, setProcessing })
 }
 
 const WIDGETS = {
@@ -1194,7 +1203,7 @@ function widgetHasContent(type, payload, widget) {
   return Boolean((payload.items || []).length)
 }
 
-function WidgetCard({ widget, payload, bot, processing = false, setProcessing, homeUpdatedAt }) {
+function WidgetCard({ widget, payload, bot, processing = false, setProcessing }) {
   const Component = WIDGETS[widget.type]
   const filled = widget.supported && widgetHasContent(widget.type, payload, widget)
   const body = !widget.supported
@@ -1204,7 +1213,7 @@ function WidgetCard({ widget, payload, bot, processing = false, setProcessing, h
         'This widget type is not in the Home vocabulary, so nothing was rendered.'
       )
     : filled
-      ? h(Component, { payload, widget, bot, processing, setProcessing, homeUpdatedAt })
+      ? h(Component, { payload, widget, bot, processing, setProcessing })
       : h(
           'div',
           { className: 'text-[0.6875rem]', style: { color: 'var(--ui-text-quaternary)' } },
@@ -1292,7 +1301,8 @@ function RoutineRow({ routine }) {
       h(
         'div',
         { className: 'truncate text-[0.6875rem]', style: { color: 'var(--ui-text-quaternary)' } },
-        routine.schedule || 'no schedule'
+        routine.schedule || 'no schedule',
+        routine.lastRun ? ` · ${routine.lastOk === false ? 'failed' : 'ran'} ${when(routine.lastRun)}` : null
       )
     ),
     h(
@@ -1408,15 +1418,15 @@ function UpdatedLine({ home }) {
  *  blank existing Homes) or `schema.toolbar`. Verbs are closed; a send_prompt
  *  button carries declared text and a run_action button names an approved
  *  file, never a shell string. */
-function Toolbar({ bot, buttons, processing, setProcessing, homeUpdatedAt }) {
+function Toolbar({ bot, buttons, processing, setProcessing }) {
   if (!buttons?.length) {
     return null
   }
 
-  return h(ButtonStrip, { bot, buttons, processing, setProcessing, homeUpdatedAt })
+  return h(ButtonStrip, { bot, buttons, processing, setProcessing })
 }
 
-function ButtonStrip({ bot, buttons, widgetId, processing, setProcessing, homeUpdatedAt }) {
+function ButtonStrip({ bot, buttons, widgetId, processing, setProcessing }) {
   const [running, setRunning] = useState('')
 
   const run = async action => {
@@ -1424,7 +1434,7 @@ function ButtonStrip({ bot, buttons, widgetId, processing, setProcessing, homeUp
     setRunning(action.id)
 
     try {
-      await runDeclaredButton(bot, action, { widgetId, processing, setProcessing, homeUpdatedAt })
+      await runDeclaredButton(bot, action, { widgetId, processing, setProcessing })
     } finally {
       setRunning('')
     }
@@ -1460,7 +1470,7 @@ function ButtonStrip({ bot, buttons, widgetId, processing, setProcessing, homeUp
  *  widgets. Bots that do not need it leave `composer` false and get no input.
  *  `processing` lives on the page so the header and widgets can show the same
  *  in-flight state — the focused chat's busy flag does not cover this run. */
-function Composer({ bot, processing, setProcessing, homeUpdatedAt }) {
+function Composer({ bot, processing, setProcessing }) {
   const [text, setText] = useState('')
 
   const send = async () => {
@@ -1472,7 +1482,6 @@ function Composer({ bot, processing, setProcessing, homeUpdatedAt }) {
 
     await deliverPrompt(bot, prompt, {
       setProcessing,
-      homeUpdatedAt,
       onSent: () => setText('')
     })
   }
@@ -1667,7 +1676,7 @@ function BotDetail({ bot }) {
                 className: 'rounded-lg border px-4 py-3 text-xs',
                 style: { borderColor: 'var(--ui-stroke-secondary)', color: 'var(--ui-text-tertiary)' }
               },
-              'Could not reach the Home reader. Add hermes-bot-hq to plugins.enabled and restart the backend.'
+              backendProblem(home.error, focusedProfile)
             )
           : null,
         payload?.error
@@ -1684,11 +1693,10 @@ function BotDetail({ bot }) {
           bot,
           buttons: payload?.schema?.toolbar || payload?.schema?.actions,
           processing,
-          setProcessing,
-          homeUpdatedAt: payload?.updated_at
+          setProcessing
         }),
         payload?.schema?.composer
-          ? h(Composer, { bot, processing, setProcessing, homeUpdatedAt: payload?.updated_at })
+          ? h(Composer, { bot, processing, setProcessing })
           : null,
         h(ApprovalPanel, { bot }),
         h(WarningsPanel, { warnings: payload?.warnings }),
@@ -1704,8 +1712,7 @@ function BotDetail({ bot }) {
                   payload: data[widget.id],
                   bot,
                   processing,
-                  setProcessing,
-                  homeUpdatedAt: payload?.updated_at
+                  setProcessing
                 })
               )
             )
@@ -1843,7 +1850,7 @@ function withPromptTip(action, item, button) {
   )
 }
 
-async function runDeclaredButton(bot, action, { item, widgetId, processing, setProcessing, homeUpdatedAt } = {}) {
+async function runDeclaredButton(bot, action, { item, widgetId, processing, setProcessing } = {}) {
   if (action.type === 'send_prompt') {
     const prompt = promptForButton(action, item)
 
@@ -1851,7 +1858,7 @@ async function runDeclaredButton(bot, action, { item, widgetId, processing, setP
       return
     }
 
-    await deliverPrompt(bot, prompt, { setProcessing, homeUpdatedAt })
+    await deliverPrompt(bot, prompt, { setProcessing })
     return
   }
 
@@ -1934,11 +1941,9 @@ async function runAction(bot, action, { item = null, widgetId = null } = {}) {
 
     if (result?.ok && action.notify) {
       // Not awaited: the bot's turn can take minutes and the click is already done.
-      sendPrompt(bot, notifyPromptFor(action, item, result)).catch(error => {
-        if (!isCliExecTimeout(error)) {
-          host.notifyError(error, `${action.label} ran, but ${bot} could not be told`)
-        }
-      })
+      sendPrompt(bot, notifyPromptFor(action, item, result)).catch(error =>
+        host.notifyError(error, `${action.label} ran, but ${bot} could not be told`)
+      )
     }
 
     return result
@@ -1979,12 +1984,25 @@ async function approvePendingAction() {
  *  Not `cron.manage`: that RPC exposes list/add/remove/pause/resume and has no
  *  run verb, so the backend calls the same code path `hermes cron run` uses. */
 async function runRoutine(bot, job) {
-  const result = await pluginCtx.rest(`/home/${encodeURIComponent(bot)}/run-routine`, {
-    method: 'POST',
-    body: { job },
-    // A manual run can execute inline and drive a full agent turn.
-    timeoutMs: 300_000
-  })
+  let result
+
+  try {
+    result = await pluginCtx.rest(`/home/${encodeURIComponent(bot)}/run-routine`, {
+      method: 'POST',
+      body: { job },
+      // A manual run can execute inline and drive a full agent turn.
+      timeoutMs: 300_000
+    })
+  } catch (error) {
+    // Hermes answers 504 after 60s, but the run carries on.
+    if (!/\b504:/.test(String(error?.message || error))) {
+      throw error
+    }
+
+    host.notify({ kind: 'info', message: `${job} is still running. Its result will show under Routines.` })
+
+    return
+  }
 
   queryClient.invalidateQueries({ queryKey: [PLUGIN_ID] })
 
@@ -2021,31 +2039,8 @@ async function refreshDashboard(bot) {
   }
 }
 
-/** Desktop's JSON-RPC waiter, not the CLI subprocess. `cli.exec` params.timeout
- *  can be minutes; `host.request` still dies at the default 30s. */
-function isCliExecTimeout(error) {
-  return /timed out after \d+s:\s*cli\.exec/i.test(String(error?.message || error || ''))
-}
-
 function delay(ms) {
   return new Promise(resolve => setTimeout(resolve, ms))
-}
-
-/** Keep polling Home after the RPC waiter gave up — the bot is still writing. */
-async function awaitHomeCatchup(bot, previousUpdatedAt, { intervalMs = 2_000, maxMs = 120_000 } = {}) {
-  const started = Date.now()
-
-  while (Date.now() - started < maxMs) {
-    await refreshDashboard(bot)
-
-    const home = typeof queryClient.getQueryData === 'function' ? queryClient.getQueryData([PLUGIN_ID, 'home', bot]) : null
-
-    if (home?.updated_at && home.updated_at !== previousUpdatedAt) {
-      return
-    }
-
-    await delay(intervalMs)
-  }
 }
 
 /** Live runtime statuses that mean the bot is still on it. `waiting` (an
@@ -2075,15 +2070,9 @@ async function awaitBotChatIdle(sessionId, { intervalMs = 2_000, maxMs = 300_000
   }
 }
 
-/** Send a prompt, then refresh the Home. Shared by the composer and send_prompt buttons.
- *
- *  Desktop's JSON-RPC door times out at 30s. `timeout: 300` on cli.exec is the
- *  subprocess budget, not that RPC window — a long Home rewrite still finishes,
- *  but the waiter dies. That is not "could not reach". `onSent` runs once the
- *  prompt has been accepted or the waiter has given up, so the composer can
- *  clear its box in both cases and leave it alone when the send failed.
- */
-async function deliverPrompt(bot, prompt, { setProcessing, homeUpdatedAt, onSent } = {}) {
+/** Send a prompt, then refresh the Home. Shared by the composer and send_prompt
+ *  buttons. `onSent` runs only on success, so a failed prompt stays in the box. */
+async function deliverPrompt(bot, prompt, { setProcessing, onSent } = {}) {
   if (typeof setProcessing === 'function') {
     setProcessing(true)
   }
@@ -2103,19 +2092,7 @@ async function deliverPrompt(bot, prompt, { setProcessing, homeUpdatedAt, onSent
 
     await refreshDashboard(bot)
   } catch (error) {
-    if (isCliExecTimeout(error)) {
-      if (typeof onSent === 'function') {
-        onSent()
-      }
-
-      host.notify({
-        kind: 'info',
-        message: 'Still working — this dashboard will update when the bot finishes'
-      })
-      await awaitHomeCatchup(bot, homeUpdatedAt)
-    } else {
-      host.notifyError(error, `Could not reach ${bot}`)
-    }
+    host.notifyError(error, `${bot} did not finish`)
   } finally {
     if (typeof setProcessing === 'function') {
       setProcessing(false)
@@ -2204,10 +2181,15 @@ async function sendPrompt(bot, prompt) {
     return viaSession
   }
 
-  const result = await host.request('cli.exec', {
-    argv: ['-p', bot, 'chat', '-c', 'Bot Chat', '--create-if-missing', '-Q', '--query', prompt],
-    timeout: 300
-  })
+  // The request must outlive the run, or Desktop gives up after 30s with the bot still working.
+  const result = await host.request(
+    'cli.exec',
+    {
+      argv: ['-p', bot, 'chat', '-c', 'Bot Chat', '--create-if-missing', '-Q', '--query', prompt],
+      timeout: CLI_EXEC_TIMEOUT_S
+    },
+    (CLI_EXEC_TIMEOUT_S + 10) * 1000
+  )
 
   if (result?.blocked) {
     throw new Error(result.hint || 'the gateway refused that command')

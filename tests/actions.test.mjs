@@ -60,6 +60,35 @@ test('a run the scheduler refused says it was not started', async () => {
   assert.match(plugin.notifications[0].message, /not started: Already being fired/)
 })
 
+test('a run longer than the 60s plugin limit is still running, not failed', async () => {
+  const late = new Error(`Error invoking remote method 'hermes:api': Error: 504: {"detail":"plugin 'hermes-bot-hq' did not answer within 60s"}`)
+  const plugin = loadPlugin({ restResults: { '/home/bot/run-routine': late } })
+
+  await plugin.performAction('bot', { id: 'r', label: 'Run now', type: 'run_routine', job: 'Digest' })
+
+  assert.equal(plugin.notifications.length, 1)
+  assert.equal(plugin.notifications[0].kind, 'info')
+  assert.match(plugin.notifications[0].message, /Digest is still running/)
+})
+
+test('a routine row shows how its last run ended, so a late result is visible', () => {
+  const { RoutineRow } = loadPlugin()
+  const row = routine => JSON.stringify(RoutineRow({ routine: { name: 'Digest', ...routine } }))
+  const lastRun = '2027-01-01T08:00:00Z'
+
+  assert.match(row({ lastRun, lastOk: true }), /ran just now/)
+  assert.match(row({ lastRun, lastOk: false }), /failed just now/)
+  assert.doesNotMatch(row({ lastRun: null, lastOk: null }), /just now/)
+})
+
+test('any other routine error is still reported as a failure', async () => {
+  const plugin = loadPlugin({ restResults: { '/home/bot/run-routine': new Error('404: no routine matching') } })
+
+  await plugin.performAction('bot', { id: 'r', label: 'Run now', type: 'run_routine', job: 'Digest' })
+
+  assert.equal(plugin.notifications[0].kind, 'error')
+})
+
 test('open_url and open_path use the OS door, not a navigation', async () => {
   const plugin = loadPlugin()
 
@@ -349,14 +378,6 @@ test('refreshDashboard invalidates the plugin then refetches that bot Home', asy
   ])
 })
 
-test('a 30s cli.exec RPC timeout is not treated as unreachable', () => {
-  const { isCliExecTimeout } = loadPlugin()
-
-  assert.equal(isCliExecTimeout(new Error('request timed out after 30s: cli.exec')), true)
-  assert.equal(isCliExecTimeout(new Error('the gateway refused that command')), false)
-  assert.equal(isCliExecTimeout(new Error('boom')), false)
-})
-
 test('the unpublished-Home prompt names the skill and the two files', () => {
   const { HOME_BOOTSTRAP_PROMPT } = loadPlugin()
 
@@ -567,4 +588,30 @@ test('a prompt sent through cli.exec clears Working as soon as the call returns'
   await plugin.deliverPrompt('researcher', 'refresh the numbers', { setProcessing: value => flags.push(value) })
 
   assert.deepEqual(flags, [true, false])
+})
+
+test('the prompt request outlives the run, so Desktop never gives up on a working bot', async () => {
+  const plugin = loadPlugin({ requestResults: { 'cli.exec': { blocked: false, code: 0, output: 'done' } } })
+
+  await plugin.sendPrompt('researcher', 'refresh the numbers')
+
+  const { params, timeoutMs } = cliCall(plugin)
+
+  assert.ok(timeoutMs > params.timeout * 1000, 'the request must wait longer than the run may take')
+})
+
+test('a run that is stopped or fails clears Working, keeps the prompt, and does not claim the bot was unreachable', async () => {
+  const plugin = loadPlugin({ requestResults: { 'cli.exec': { blocked: false, code: 1, output: 'interrupted' } } })
+  const flags = []
+  let sent = false
+
+  await plugin.deliverPrompt('researcher', 'refresh the numbers', {
+    setProcessing: value => flags.push(value),
+    onSent: () => (sent = true)
+  })
+
+  assert.deepEqual(flags, [true, false])
+  assert.equal(sent, false)
+  assert.equal(plugin.notifications.length, 1)
+  assert.equal(plugin.notifications[0].message, 'researcher did not finish')
 })
