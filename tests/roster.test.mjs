@@ -165,3 +165,18 @@ test('the filter matches name, label, and role', () => {
   assert.deepEqual(visibleRoster(roster, 'DESK').map(row => row.bot), ['researcher'])
   assert.deepEqual(visibleRoster(roster, 'nothing'), [])
 })
+
+test('dashboards blocked by the open chat name its bot and how to enable the plugin', () => {
+  const { backendProblem } = loadPlugin()
+  const text = backendProblem(new Error(`404: {"detail":"plugin 'hermes-bot-hq' is not enabled in this profile"}`), 'scout')
+
+  assert.match(text, /open chat belongs to scout/)
+  assert.match(text, /hermes hermes-bot-hq setup/)
+})
+
+test('other dashboard failures do not blame the open chat', () => {
+  const { backendProblem } = loadPlugin()
+
+  assert.doesNotMatch(backendProblem(new Error('502: bad gateway'), 'scout'), /scout/)
+  assert.doesNotMatch(backendProblem(new Error('404: Not Found'), ''), /open chat/)
+})

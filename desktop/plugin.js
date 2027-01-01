@@ -696,14 +696,22 @@ function FleetHeader({ count, busyCount, onRefresh, query, setQuery }) {
   )
 }
 
-function BackendHint() {
+/** Why Homes cannot be read. Hermes sends plugin requests to the bot whose chat
+ *  is open, and answers 404 when that bot does not have this plugin. */
+function backendProblem(error, chatBot) {
+  return /\b404:/.test(String(error?.message || error)) && chatBot
+    ? `Dashboards unavailable — the open chat belongs to ${chatBot}, which does not have Bot HQ enabled. Open another bot's chat, or run "hermes hermes-bot-hq setup" to enable it for every bot.`
+    : 'Dashboards unavailable — add hermes-bot-hq to plugins.enabled and restart the backend. Status and routines still work.'
+}
+
+function BackendHint({ error, chatBot }) {
   return h(
     'div',
     {
       className: 'border-b px-6 py-2 text-[0.6875rem]',
       style: { borderColor: 'var(--ui-stroke-secondary)', color: 'var(--ui-text-tertiary)' }
     },
-    'Dashboards unavailable — add hermes-bot-hq to plugins.enabled and restart the backend. Status and routines still work.'
+    backendProblem(error, chatBot)
   )
 }
 
@@ -753,7 +761,7 @@ function FleetPage() {
         queryClient.invalidateQueries({ queryKey: [AVATAR_QUERY_KEY] })
       }
     }),
-    index.isError ? h(BackendHint, {}) : null,
+    index.isError ? h(BackendHint, { error: index.error, chatBot: focusedProfile }) : null,
     h(
       ScrollArea,
       { className: 'flex-1' },
@@ -1667,7 +1675,7 @@ function BotDetail({ bot }) {
                 className: 'rounded-lg border px-4 py-3 text-xs',
                 style: { borderColor: 'var(--ui-stroke-secondary)', color: 'var(--ui-text-tertiary)' }
               },
-              'Could not reach the Home reader. Add hermes-bot-hq to plugins.enabled and restart the backend.'
+              backendProblem(home.error, focusedProfile)
             )
           : null,
         payload?.error

@@ -45,6 +45,7 @@ const EXPORTED = [
   'awaitBotChatIdle',
   'refreshDashboard',
   'runRoutine',
+  'backendProblem',
   'LIVE_EVENT_TYPES',
   'subscribeLiveUpdates',
   'toEpochMs',
