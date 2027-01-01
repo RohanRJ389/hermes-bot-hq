@@ -1301,7 +1301,8 @@ function RoutineRow({ routine }) {
       h(
         'div',
         { className: 'truncate text-[0.6875rem]', style: { color: 'var(--ui-text-quaternary)' } },
-        routine.schedule || 'no schedule'
+        routine.schedule || 'no schedule',
+        routine.lastRun ? ` · ${routine.lastOk === false ? 'failed' : 'ran'} ${when(routine.lastRun)}` : null
       )
     ),
     h(

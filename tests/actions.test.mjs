@@ -71,6 +71,16 @@ test('a run longer than the 60s plugin limit is still running, not failed', asyn
   assert.match(plugin.notifications[0].message, /Digest is still running/)
 })
 
+test('a routine row shows how its last run ended, so a late result is visible', () => {
+  const { RoutineRow } = loadPlugin()
+  const row = routine => JSON.stringify(RoutineRow({ routine: { name: 'Digest', ...routine } }))
+  const lastRun = '2027-01-01T08:00:00Z'
+
+  assert.match(row({ lastRun, lastOk: true }), /ran just now/)
+  assert.match(row({ lastRun, lastOk: false }), /failed just now/)
+  assert.doesNotMatch(row({ lastRun: null, lastOk: null }), /just now/)
+})
+
 test('any other routine error is still reported as a failure', async () => {
   const plugin = loadPlugin({ restResults: { '/home/bot/run-routine': new Error('404: no routine matching') } })
 
