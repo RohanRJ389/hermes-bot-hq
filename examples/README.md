@@ -1,11 +1,11 @@
 # Example Hermes bot dashboards
 
-Three complete Homes to copy for your own Hermes bots. All names and numbers are
+Four complete Homes to copy for your own Hermes bots. All names and numbers are
 made up, and the images are drawn by the plugin's own code. Each bot needs its
 own access to what it works on, such as your mail or monitoring.
 Together they use every widget and button type Bot HQ has.
 
-[Fleet page](#all-your-bots-on-one-page) · [Uptime Watch](#uptime-watch) · [Inbox Triage](#inbox-triage) · [Research Desk](#research-desk) · [Copy one](#copy-one) · [Add yours](#add-yours)
+[Fleet page](#all-your-bots-on-one-page) · [Uptime Watch](#uptime-watch) · [Inbox Triage](#inbox-triage) · [Research Desk](#research-desk) · [Personal Finance](#personal-finance) · [Copy one](#copy-one) · [Add yours](#add-yours)
 
 ## All your bots on one page
 
@@ -67,6 +67,20 @@ The findings line buttons show both kinds of click. **Genuine** is a
 with no chat turn. Your first click asks you to approve that script.
 **Escalate** is a `send_prompt`, because the bot has to write the email to
 the owning team. Full reference: `../docs/home-contract.md`.
+
+## Personal Finance
+
+Tracks a monthly budget, upcoming bills and savings goals. **Review this month**
+asks the bot to check your spending. Files: [`personal-finance/`](personal-finance/).
+
+![Hermes bot dashboard for personal finance: monthly summary, budget by category, upcoming bills and savings goals](../docs/hermes-bot-dashboard-personal-finance.png)
+
+It has no `actions/` folder, so copy just the two files:
+
+```bash
+mkdir -p ~/.hermes/profiles/<bot>/home
+cp personal-finance/schema.json personal-finance/data.json ~/.hermes/profiles/<bot>/home/
+```
 
 ## Add yours
 
