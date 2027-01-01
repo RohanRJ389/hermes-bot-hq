@@ -20,6 +20,7 @@ import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest import mock
 
 from fastapi import HTTPException
 
@@ -383,6 +384,20 @@ class FileTests(unittest.TestCase):
 
         self.assertIsNone(payload)
         self.assertIn("limit", error)
+
+    def test_a_schema_of_the_wrong_kind_breaks_only_its_own_bot(self):
+        for bot, schema in (("good", {"version": 1, "title": "Ops", "widgets": []}), ("bad", [])):
+            (self.tmp / bot).mkdir()
+            (self.tmp / bot / "schema.json").write_text(json.dumps(schema))
+
+        with (
+            mock.patch.object(api, "_known_bots", return_value=["good", "bad"]),
+            mock.patch.object(api, "_bot_home_dir", side_effect=lambda bot: self.tmp / bot),
+        ):
+            good, bad = api.fleet()["bots"]
+
+        self.assertEqual((good["has_home"], good["title"]), (True, "Ops"))
+        self.assertEqual((bad["has_home"], bad["error"]), (False, "schema.json must be a JSON object"))
 
     def test_reading_a_home_for_an_unknown_bot_is_a_404(self):
         with self.assertRaises(HTTPException) as caught:
@@ -832,7 +847,6 @@ class RoutineResolutionTests(unittest.TestCase):
     def test_a_manual_run_is_sync_and_runs_inside_the_bots_profile_scope(self):
         import inspect
         from contextlib import contextmanager
-        from unittest import mock
 
         self.assertFalse(inspect.iscoroutinefunction(api.run_routine))
 
@@ -866,7 +880,6 @@ class RoutineResolutionTests(unittest.TestCase):
 
     def test_a_failed_run_carries_its_reason_and_a_good_run_ignores_stale_errors(self):
         from contextlib import nullcontext
-        from unittest import mock
 
         def run_with(job):
             def fake_cronjob(action, **kwargs):

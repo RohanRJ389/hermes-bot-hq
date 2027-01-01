@@ -129,6 +129,11 @@ class PreviewTests(unittest.TestCase):
         self.assertIn("updated 3d ago · stale", text)
         self.assertIn("flagged Stale", text)
 
+    def test_a_schema_of_the_wrong_kind_is_an_error_not_a_crash(self):
+        (self.home / "schema.json").write_text("[]")
+
+        self.assertIn("ERROR shown on the page: schema.json must be a JSON object", self.render())
+
     def test_missing_and_broken_homes_say_so(self):
         self.assertIn("No dashboard is shown", self.render())
 
