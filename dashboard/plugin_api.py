@@ -1108,6 +1108,10 @@ def read_home(bot: str) -> Dict[str, Any]:
     raw_schema, schema_error = _read_json(schema_path)
     raw_data, data_error = _read_json(data_path)
 
+    # Valid JSON of the wrong kind is as unusable as a torn write: there is no Home to show.
+    if raw_schema is not None and not isinstance(raw_schema, dict):
+        raw_schema, schema_error = None, "schema.json must be a JSON object"
+
     errors = [message for message in (schema_error, data_error) if message]
 
     if raw_schema is None:
