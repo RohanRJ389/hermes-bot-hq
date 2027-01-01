@@ -6,9 +6,9 @@
     "summary": {
       "items": [
         { "label": "Income", "value": "£2,400", "tone": "good" },
-        { "label": "Spent", "value": "£1,685", "delta": "70% of income", "tone": "neutral" },
+        { "label": "Spent", "value": "£1,496", "delta": "62% of income", "tone": "neutral" },
         { "label": "Saved", "value": "£300", "delta": "on target", "tone": "good" },
-        { "label": "Left to spend", "value": "£415", "tone": "neutral" }
+        { "label": "Left to spend", "value": "£604", "tone": "neutral" }
       ]
     },
     "alerts": {
@@ -18,7 +18,7 @@
       ]
     },
     "budgets": {
-      "columns": ["Category", "Budget", "Spent", "Left"],    
+      "columns": ["Category", "Budget", "Spent", "Left"],
       "rows": [
         ["Rent", "£850", "£850", "£0"],
         ["Groceries", "£320", "£268", "£52"],
@@ -29,7 +29,7 @@
     },
     "bills": {
       "items": [
-        { "id": "energy", "title": "Energy direct debit", "detail": "£96 due on 3 January", "tone": "neutral" },
+        { "id": "energy", "title": "Energy direct debit", "detail": "£104 due on 3 January", "tone": "neutral" },
         { "id": "broadband", "title": "Broadband", "detail": "£32 due on 8 January", "tone": "neutral" },
         { "id": "card", "title": "Credit card payment", "detail": "£150 due on 12 January, pay in full to avoid interest", "tone": "warn" }
       ]
