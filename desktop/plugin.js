@@ -34,6 +34,7 @@ import {
   useQuery,
   useValue
 } from '@hermes/plugin-sdk'
+import * as sdk from '@hermes/plugin-sdk'
 import { useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 
@@ -407,10 +408,79 @@ function shapeBody(shape, color) {
   }
 }
 
+/** Bot Mode's idle blink: eyes shut for the last 0.18s of every 3.2s. Its face
+ *  component is not in the plugin SDK, so only the timing is repeated here. */
+const BLINK_PERIOD_S = 3.2
+const BLINK_SHUT_AT_S = 3.02
+
+function eyesShutAt(seconds) {
+  return seconds % BLINK_PERIOD_S > BLINK_SHUT_AT_S
+}
+
+/** Read off the namespace: a named import the running desktop does not export
+ *  is a syntax error, which would take the whole page down on older versions. */
+const createBudgetedLoop = sdk.createBudgetedLoop
+
+const blinkingFaces = new Set()
+let blinkLoop = null
+let eyesShut = false
+
+function prefersReducedMotion() {
+  return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
+function paintEyes(svg, shut) {
+  svg.querySelector('[data-eyes-open]')?.setAttribute('opacity', shut ? '0' : '1')
+  svg.querySelector('[data-eyes-shut]')?.setAttribute('opacity', shut ? '1' : '0')
+}
+
+function paintBlink(now) {
+  const shut = !prefersReducedMotion() && eyesShutAt(now / 1000)
+
+  // Touch the DOM only when the eyes change, not on every frame.
+  if (shut === eyesShut) {
+    return
+  }
+
+  eyesShut = shut
+  blinkingFaces.forEach(svg => paintEyes(svg, shut))
+}
+
+/** Ref for a drawn face. One shared clock blinks every mounted face together,
+ *  as the bot list does, and parks when none are left. On a desktop without
+ *  `createBudgetedLoop` the eyes simply stay open. */
+function trackBlink(svg) {
+  if (!svg || typeof createBudgetedLoop !== 'function') {
+    return undefined
+  }
+
+  blinkingFaces.add(svg)
+  paintEyes(svg, eyesShut)
+
+  if (blinkLoop) {
+    blinkLoop.wake()
+  } else {
+    blinkLoop = createBudgetedLoop(paintBlink, { fps: 15, idleWhen: () => blinkingFaces.size === 0 })
+  }
+
+  return () => {
+    blinkingFaces.delete(svg)
+  }
+}
+
+function stopBlinking() {
+  blinkLoop?.dispose()
+  blinkLoop = null
+  blinkingFaces.forEach(svg => paintEyes(svg, false))
+  blinkingFaces.clear()
+  eyesShut = false
+}
+
 function ShapeFace({ shape, color }) {
   return h(
     'svg',
     {
+      ref: trackBlink,
       viewBox: '0 0 40 40',
       width: AVATAR_SIZE,
       height: AVATAR_SIZE,
@@ -418,8 +488,21 @@ function ShapeFace({ shape, color }) {
       'aria-hidden': true
     },
     shapeBody(shape, color),
-    h('circle', { cx: 16, cy: 17, r: 2.2, fill: '#f4efe4' }),
-    h('circle', { cx: 24, cy: 17, r: 2.2, fill: '#f4efe4' })
+    h(
+      'g',
+      { 'data-eyes-open': true },
+      h('circle', { cx: 16, cy: 17, r: 2.2, fill: '#f4efe4' }),
+      h('circle', { cx: 24, cy: 17, r: 2.2, fill: '#f4efe4' })
+    ),
+    h('path', {
+      'data-eyes-shut': true,
+      d: 'M13.8 17 L18.2 17 M21.8 17 L26.2 17',
+      fill: 'none',
+      opacity: 0,
+      stroke: '#f4efe4',
+      strokeLinecap: 'round',
+      strokeWidth: 1.6
+    })
   )
 }
 
@@ -2230,6 +2313,7 @@ export default {
     }
 
     subscribeLiveUpdates(ctx)
+    ctx.onDispose?.(stopBlinking)
 
     ctx.registerMany([
       {

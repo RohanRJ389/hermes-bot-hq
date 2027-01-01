@@ -76,12 +76,26 @@ def setup_argparse(subparser) -> None:
             "sees argv and would silently shadow a same-named local flag."
         ),
     )
+    preview_cmd = subs.add_parser(
+        "preview",
+        help="Print a bot's Home as it is laid out on the page (read-only)",
+    )
+    preview_cmd.add_argument(
+        "bot", nargs="?", default=None, help="Bot profile. Default: the profile running the command"
+    )
 
 
 def run_setup(args) -> None:
     """Handler for ``hermes hermes-bot-hq <subcommand>``."""
+    if getattr(args, "bot_hq_command", None) == "preview":
+        from .preview import run_preview
+
+        run_preview(args)
+        return
+
     if getattr(args, "bot_hq_command", None) != "setup":
         print(f"Usage: hermes {PLUGIN_NAME} setup [--yes] [--dry-run] [--only PROFILE ...]")
+        print(f"       hermes {PLUGIN_NAME} preview [BOT]")
         return
 
     plugin_source_dir = Path(__file__).resolve().parent

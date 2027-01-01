@@ -24,6 +24,7 @@ hermes-bot-hq/
 ├── plugin.yaml            # agent half — ships the skill + the setup command
 ├── __init__.py            # register(ctx): registers skills/ and `hermes hermes-bot-hq`
 ├── setup.py               # `hermes hermes-bot-hq setup` — onboard every bot in one step
+├── preview.py             # `hermes hermes-bot-hq preview` — a bot's Home as text
 ├── skills/bot-home/       # how a bot publishes its dashboard
 ├── dashboard/
 │   ├── manifest.json      # tab hidden: this plugin's UI is the desktop half
@@ -42,6 +43,7 @@ The Python half exists because the gateway has no file-read RPC and a disk plugi
 | --- | --- | --- |
 | Fleet page, bot detail, empty Home prompt | `desktop/plugin.js` | `tests/*.test.mjs` |
 | Home validation, REST, run-routine, run-action | `dashboard/plugin_api.py` | `tests/test_home_validation.py` |
+| Text preview of a Home | `preview.py` (keep in step with the page's layout) | `tests/test_preview.py` |
 | What bots are taught | `skills/bot-home/SKILL.md` (+ `buttons.md`) | keep [`docs/home-contract.md`](docs/home-contract.md) in sync |
 | Example dashboard | `examples/` | — |
 
@@ -73,24 +75,16 @@ From the plugin directory:
 ```bash
 node --test "tests/*.test.mjs"
 
-PYTHONPATH=~/.hermes/hermes-agent \
-  ~/.hermes/hermes-agent/venv/bin/python -m unittest discover -s tests
+hermes --run-module unittest discover -s tests
 ```
 
-The Python suite is stdlib `unittest`. Run it with the Hermes venv; there is
-nothing extra to pip-install.
+The Python suite is stdlib `unittest`. The `hermes` launcher runs it in
+Hermes' own Python; there is nothing extra to pip-install.
 
 ## Good first work
 
 - **Easier setup.** Two switches, a backend restart, and a yellow banner if
   you miss one — anything that makes the first-run path shorter or obvious.
-- **[Blinking avatars](https://github.com/RohanRJ389/hermes-bot-hq/issues/9).**
-  Fleet cards and the bot page show the face, but the eyes stay still. In
-  Hermes Desktop those faces blink. Make Bot HQ do the same, without copying
-  the whole Bot Mode face renderer.
-- **[Let bots see what their Home looks like](https://github.com/RohanRJ389/hermes-bot-hq/issues/8).**
-  Bots only see `schema.json` and `data.json`; give them a way to see the
-  rendered Home.
 - **A better home in Hermes.** Bot HQ is a sidebar page plus a palette
   command. If it belongs on the main dashboard, in a tab, or somewhere
   people already look, propose it.

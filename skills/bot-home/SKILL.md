@@ -130,6 +130,21 @@ data for an undeclared id is reported as a problem, not rendered. Set
 `stale_after_minutes` (default 1440) your dashboard is flagged **Stale** so a
 dead routine is visible rather than quietly serving last week's numbers.
 
+## See your Home
+
+You cannot see the page, so check it after you change `schema.json`:
+
+```bash
+hermes hermes-bot-hq preview
+```
+
+It prints your Home as the user sees it: which cards share a row, what each
+one shows, and a **Check** list of problems (empty cards, a half-width card
+beside blank space, uneven rows, blank lines, skipped widgets, dropped data). Fix what it
+lists, then run it again. It only reads files, and it works with the desktop
+closed. It does not show colours, spacing, or text wrapping; ask the user about
+those. After a routine data refresh, one look is enough.
+
 ## Habits
 
 - **Read your click log first — record, do not redo.** If you have

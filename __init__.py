@@ -29,9 +29,10 @@ def register(ctx) -> None:
     # own, enables the plugin (never with --allow-tool-override), restarts
     # that profile's backend, and verifies the dashboard route actually
     # mounted instead of trusting the enable command's exit code alone.
+    # `hermes hermes-bot-hq preview` prints a bot's Home as laid out on the page.
     ctx.register_cli_command(
         name="hermes-bot-hq",
-        help="Set up Bot HQ's dashboard across all your bot profiles",
+        help="Set up Bot HQ across your bot profiles, or preview a bot's Home",
         setup_fn=setup_argparse,
         handler_fn=run_setup,
     )

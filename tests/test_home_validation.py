@@ -9,8 +9,7 @@ crashing the fleet.
 Stdlib ``unittest`` on purpose: the Hermes venv ships no test runner, and a
 plugin's own suite should not need one installed to be runnable.
 
-    PYTHONPATH=~/.hermes/hermes-agent \\
-      ~/.hermes/hermes-agent/venv/bin/python -m unittest discover -s tests -v
+    hermes --run-module unittest discover -s tests -v
 """
 
 from __future__ import annotations
